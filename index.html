@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maison Lumière — Investor Portal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --cream: #F7F3EA;
+    --ink: #191510;
+    --gold: #B08D46;
+    --gold-soft: #D9C696;
+    --wine: #5C1B2C;
+    --taupe: #8A8272;
+    --line: #E3DAC5;
+    --line-strong: hsl(43, 29%, 78%);
+    --green: #3F6B2C;
+    --green-bg: #EAF1E4;
+    --amber-bg: #F5EBD9;
+    --amber-text: #8A6E33;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .serif { font-family: 'Playfair Display', Georgia, serif; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  input { font-family: inherit; }
+
+  .page { min-height: 100vh; }
+  .hidden { display: none !important; }
+
+  /* ---------- shared ---------- */
+  .monogram { display: flex; flex-direction: column; align-items: center; user-select: none; }
+  .monogram .letters { font-family: 'Playfair Display', Georgia, serif; line-height: 1; display: flex; align-items: baseline; }
+  .monogram .letters .M { color: var(--gold); }
+  .monogram .letters .L { color: var(--ink); margin-left: -0.06em; }
+  .monogram .word { margin-top: 4px; letter-spacing: 0.35em; font-weight: 500; color: var(--taupe); }
+  .monogram.sm .letters { font-size: 28px; }
+  .monogram.sm .word { font-size: 9px; }
+  .monogram.lg .letters { font-size: 56px; }
+  .monogram.lg .word { font-size: 11px; }
+
+  .tagline { font-family: 'Playfair Display', Georgia, serif; font-style: italic; }
+  .tagline .own-more { color: var(--gold); }
+  .tagline .do-less { color: var(--ink); }
+  .tagline b { font-style: normal; font-weight: 700; }
+  .tagline.lg { font-size: 20px; }
+  .tagline.lg b { font-size: 28px; }
+  .tagline.md { font-size: 13px; }
+  .tagline.md b { font-size: 18px; }
+
+  /* ---------- landing ---------- */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; border-bottom: 1px solid var(--line);
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; font-size: 13px; letter-spacing: 0.02em;
+    border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink);
+    transition: background .15s, color .15s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); }
+  .btn-dark {
+    padding: 12px 28px; font-size: 13px; letter-spacing: 0.02em;
+    background: var(--ink); color: white; border: none; border-radius: 2px;
+  }
+  .btn-dark:hover { opacity: 0.9; }
+
+  .hero { padding: 80px 24px 96px; max-width: 900px; margin: 0 auto; text-align: center; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 24px; }
+  .hero h1 { font-size: 44px; line-height: 1.2; margin: 0 0 24px; }
+  .hero p.desc { max-width: 560px; margin: 0 auto 40px; font-size: 15px; line-height: 1.7; color: #5C564C; }
+
+  @media (min-width: 768px) {
+    .hero h1 { font-size: 60px; }
+    .nav .desktop-only { display: inline-flex !important; }
+  }
+  .desktop-only { display: none; }
+
+  /* ---------- login ---------- */
+  .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .login-card { width: 100%; max-width: 380px; }
+  .login-box { background: white; border: 1px solid var(--line); border-radius: 3px; padding: 32px; }
+  .login-box h1 { text-align: center; font-size: 24px; margin: 0 0 4px; }
+  .login-box .sub { text-align: center; font-size: 13px; color: var(--taupe); margin: 0 0 32px; }
+  .field-label { font-size: 12px; letter-spacing: 0.02em; color: #5C564C; margin-bottom: 6px; display: block; }
+  .field {
+    display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong);
+    border-radius: 2px; padding: 0 12px; margin-bottom: 16px;
+  }
+  .field input { border: none; outline: none; background: transparent; width: 100%; padding: 10px 0; font-size: 14px; }
+  .field svg { flex-shrink: 0; color: var(--taupe); }
+  .signin-btn {
+    width: 100%; padding: 12px; font-size: 13px; border: none; border-radius: 2px;
+    background: var(--ink); color: white; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .signin-btn:hover { opacity: 0.9; }
+  .demo-note { text-align: center; font-size: 12px; color: var(--taupe); margin-top: 24px; }
+  .back-link { display: block; width: 100%; text-align: center; font-size: 12px; color: var(--taupe); margin-top: 24px; background: none; border: none; }
+
+  /* ---------- dashboard ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; border-bottom: 1px solid var(--line); background: white;
+  }
+  .topbar .brand { display: flex; align-items: center; gap: 12px; }
+  .topbar .brand .mark { font-family: 'Playfair Display', serif; font-size: 24px; line-height: 1; display: flex; align-items: baseline; }
+  .topbar .brand .mark .M { color: var(--gold); }
+  .topbar .brand .mark .L { margin-left: -0.06em; }
+  .topbar .brand .word { font-size: 11px; letter-spacing: 0.25em; color: var(--taupe); }
+  .topbar .right { display: flex; align-items: center; gap: 20px; }
+  .topbar .investor-name { font-size: 13px; font-weight: 500; text-align: right; }
+  .topbar .portfolio-value { font-size: 11px; color: var(--taupe); text-align: right; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: #EFE7D2; color: var(--amber-text);
+    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; }
+  .logout-btn { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--taupe); background: none; border: none; }
+
+  .dash-body { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+  .unit-switcher { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 24px; }
+  .unit-tab {
+    padding: 8px 16px; border-radius: 2px; font-size: 13px; white-space: nowrap;
+    border: 1px solid var(--line); background: white; color: var(--ink);
+  }
+  .unit-tab.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+  .unit-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+  .unit-header h1 { font-size: 26px; margin: 0; }
+  .unit-header .loc { font-size: 13px; color: var(--taupe); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+  .status-badge { font-size: 12px; padding: 6px 12px; border-radius: 2px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .status-badge.operating { background: var(--green-bg); color: var(--green); }
+  .status-badge.construction { background: var(--amber-bg); color: var(--amber-text); }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
+  @media (min-width: 768px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat-card { background: white; border: 1px solid var(--line); border-radius: 3px; padding: 16px; }
+  .stat-card .label-row { display: flex; align-items: center; gap: 8px; color: var(--taupe); margin-bottom: 8px; }
+  .stat-card .label { font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; }
+  .stat-card .value { font-family: 'Playfair Display', serif; font-size: 24px; }
+  .stat-card .sub { font-size: 12px; color: var(--taupe); margin-top: 4px; }
+
+  .progress-row { margin-bottom: 24px; }
+  .progress-row .top { display: flex; justify-content: space-between; font-size: 12px; color: var(--taupe); margin-bottom: 4px; }
+  .progress-row .top .num { font-weight: 500; color: var(--ink); }
+  .progress-track { height: 6px; border-radius: 3px; background: var(--line); }
+  .progress-fill { height: 6px; border-radius: 3px; background: var(--gold); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+  .col { display: flex; flex-direction: column; gap: 16px; }
+
+  .card { background: white; border: 1px solid var(--line); border-radius: 3px; padding: 20px; }
+  .card h3 { font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--taupe); margin: 0 0 16px; font-weight: 400; display: flex; align-items: center; gap: 8px; }
+  .card .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .card .card-head .amt { font-family: 'Playfair Display', serif; font-size: 20px; }
+
+  .row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; }
+  .row .k { color: var(--taupe); }
+  .row .v { font-weight: 500; }
+  .row.total { padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--line); }
+  .row.total .v { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; }
+
+  .legend { display: flex; gap: 16px; margin-top: 12px; font-size: 11px; color: var(--taupe); }
+  .legend .dot { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .sq { width: 10px; height: 10px; border-radius: 2px; }
+
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  @media (min-width: 768px) { .cal-grid { grid-template-columns: repeat(10, 1fr); } }
+  .cal-cell { aspect-ratio: 1; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 9px; }
+
+  .placeholder-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; min-height: 200px; }
+  .placeholder-card svg { color: var(--gold); margin-bottom: 12px; }
+  .placeholder-card .t { font-size: 14px; font-weight: 500; margin: 0 0 4px; }
+  .placeholder-card .d { font-size: 13px; color: var(--taupe); margin: 0; }
+
+  .proj-table { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .proj-table .cell { text-align: center; }
+  .proj-table .cell .yr { font-size: 10px; color: var(--taupe); }
+  .proj-table .cell .amt { font-size: 12px; font-weight: 500; }
+
+  .disclaimer { font-size: 11px; text-align: center; margin-top: 32px; color: var(--taupe); }
+
+  .mobile-menu { display: none; flex-direction: column; gap: 16px; padding: 24px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .mobile-menu.open { display: flex; }
+  .hamburger { display: inline-flex; background: none; border: none; }
+  @media (min-width: 768px) { .hamburger { display: none; } }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+/* ---------------------------------- ICON PATHS ---------------------------------- */
+const ICONS = {
+  arrowRight: "M5 12h14M13 5l7 7-7 7",
+  mail: "M4 4h16v16H4z M22 6l-10 7L2 6",
+  lock: "M5 11h14v10H5zM8 11V7a4 4 0 1 1 8 0v4",
+  key: "M15 7a4 4 0 1 1-4 4M2 22l6-6m0 0l3-3m-3 3l-2-2m8-8l3 3",
+  logout: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",
+  calendar: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
+  calendarCheck: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16l2 2 4-4",
+  dollar: "M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6",
+  star: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z",
+  wallet: "M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 12h.01M20 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2",
+  clock: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2",
+  percent: "M19 5L5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  piggyBank: "M19 5c-1.5-1-3-1-4.5 0-1-.5-2-.5-3 0C7 3 4 5 4 9c0 1.3.5 2.3 1 3v3l2 2h1l1-1h4l1 1h1l2-2v-2c1-1 2-2 2-4 0-1.3-.4-2.5-1-3.5M9 10h.01",
+  receipt: "M4 2h16v20l-3-2-3 2-3-2-3 2-3-2-1 0V2zM8 7h8M8 11h8M8 15h5",
+  menu: "M3 12h18M3 6h18M3 18h18",
+  x: "M18 6L6 18M6 6l12 12",
+  mapPin: "M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  checkCircle: "M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4L12 14.01l-3-3",
+  arrowUpRight: "M7 17L17 7M7 7h10v10",
+};
+function icon(name, size, extraStyle) {
+  size = size || 14;
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="' + (extraStyle || '') + '">' +
+    '<path d="' + ICONS[name] + '"></path></svg>';
+}
+
+/* ---------------------------------- DATA ---------------------------------- */
+const UNITS = [
+  {
+    id: "solene", name: "Villa Solène", location: "Saint-Tropez, France", status: "operating",
+    investment: 185000, ownership: 12.5, fundingProgress: 100,
+    dailyIncomeAvg: 340, currentlyBooked: true, guestCheckout: "Aug 2",
+    monthlyIncomeCurrent: 8950, occupancyRate: 78,
+    guestRating: 4.9, reviewCount: 142, manager: "Camille Fontaine, on-site manager",
+    grossRevenueMonthly: 11200, managementFee: 1680, cleaningFees: 420, reserveFee: 150,
+    lastPayoutDate: "Jul 5", lastPayoutAmount: 8950, nextPayoutDate: "Aug 5", lifetimeDistributions: 92400,
+    monthlyHistory: [
+      { m: "Feb", income: 6200 }, { m: "Mar", income: 7100 }, { m: "Apr", income: 7600 },
+      { m: "May", income: 8300 }, { m: "Jun", income: 9400 }, { m: "Jul", income: 8950 }
+    ],
+    calendar: [1,1,1,0,1,1,1,0,0,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,0,1,1,1,1,1],
+    projections: [
+      { year: "Year 1", income: 84200, cumulative: 84200 },
+      { year: "Year 2", income: 89600, cumulative: 173800 },
+      { year: "Year 3", income: 95100, cumulative: 268900 },
+      { year: "Year 4", income: 101300, cumulative: 370200 },
+      { year: "Year 5", income: 108400, cumulative: 478600 }
+    ]
+  },
+  {
+    id: "marbella", name: "Casa Marbella", location: "Costa del Sol, Spain", status: "operating",
+    investment: 95000, ownership: 8, fundingProgress: 100,
+    dailyIncomeAvg: 190, currentlyBooked: false, guestCheckout: null,
+    monthlyIncomeCurrent: 4120, occupancyRate: 61,
+    guestRating: 4.7, reviewCount: 89, manager: "Diego Serrano, on-site manager",
+    grossRevenueMonthly: 5150, managementFee: 772.5, cleaningFees: 180, reserveFee: 77.5,
+    lastPayoutDate: "Jul 5", lastPayoutAmount: 4120, nextPayoutDate: "Aug 5", lifetimeDistributions: 51200,
+    monthlyHistory: [
+      { m: "Feb", income: 3100 }, { m: "Mar", income: 3400 }, { m: "Apr", income: 3900 },
+      { m: "May", income: 4300 }, { m: "Jun", income: 4600 }, { m: "Jul", income: 4120 }
+    ],
+    calendar: [1,0,0,1,1,0,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0,1,0,1,1,0,1],
+    projections: [
+      { year: "Year 1", income: 45300, cumulative: 45300 },
+      { year: "Year 2", income: 48100, cumulative: 93400 },
+      { year: "Year 3", income: 51200, cumulative: 144600 },
+      { year: "Year 4", income: 54600, cumulative: 199200 },
+      { year: "Year 5", income: 58400, cumulative: 257600 }
+    ]
+  },
+  {
+    id: "etoile", name: "L'Étoile Residence", location: "8ème Arrondissement, Paris", status: "construction",
+    investment: 260000, ownership: 15, fundingProgress: 82,
+    dailyIncomeAvg: null, currentlyBooked: null, guestCheckout: null,
+    monthlyIncomeCurrent: null, occupancyRate: null,
+    monthlyHistory: [], calendar: [],
+    estOpening: "Mar 2027", estDailyIncome: 410,
+    projections: [
+      { year: "Year 1", income: 58900, cumulative: 58900 },
+      { year: "Year 2", income: 96200, cumulative: 155100 },
+      { year: "Year 3", income: 102400, cumulative: 257500 },
+      { year: "Year 4", income: 109100, cumulative: 366600 },
+      { year: "Year 5", income: 116300, cumulative: 482900 }
+    ]
+  }
+];
+
+const INVESTOR_NAME = "Aly Gumapac";
+
+function currency(n) {
+  if (n === null || n === undefined) return "—";
+  return new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 }).format(n);
+}
+
+/* ---------------------------------- STATE ---------------------------------- */
+const state = { page: "landing", unitId: UNITS[0].id, mobileMenuOpen: false };
+
+function goTo(page) {
+  state.page = page;
+  state.mobileMenuOpen = false;
+  render();
+  window.scrollTo(0, 0);
+}
+function toggleMobileMenu() {
+  state.mobileMenuOpen = !state.mobileMenuOpen;
+  render();
+}
+function selectUnit(id) {
+  state.unitId = id;
+  render();
+}
+
+/* ---------------------------------- SVG CHARTS (no library needed) ---------------------------------- */
+function barChartSVG(data, opts) {
+  opts = opts || {};
+  const w = 420, h = 160, padL = 46, padB = 22, padT = 10;
+  const max = Math.max.apply(null, data.map(d => d.income)) * 1.15 || 1;
+  const barW = (w - padL - 20) / data.length * 0.6;
+  const gap = (w - padL - 20) / data.length;
+  let bars = "", labels = "", gridLines = "";
+  const steps = 4;
+  for (let s = 0; s <= steps; s++) {
+    const y = padT + (h - padT - padB) * (1 - s / steps);
+    const val = Math.round((max * s) / steps);
+    gridLines += '<line x1="' + padL + '" y1="' + y + '" x2="' + w + '" y2="' + y + '" stroke="#E3DAC5" stroke-width="1"/>';
+    gridLines += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#8A8272">' + Math.round(val/1000) + 'k</text>';
+  }
+  data.forEach((d, i) => {
+    const barH = (h - padT - padB) * (d.income / max);
+    const x = padL + 10 + i * gap + (gap - barW) / 2;
+    const y = h - padB - barH;
+    bars += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="3" fill="' + (opts.color || '#B08D46') + '"><title>' + d.m + ': ' + currency(d.income) + '</title></rect>';
+    labels += '<text x="' + (x + barW / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="11" fill="#8A8272">' + d.m + '</text>';
+  });
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:160px;" preserveAspectRatio="xMidYMid meet">' + gridLines + bars + labels + '</svg>';
+}
+
+function projectionChartSVG(data) {
+  const w = 420, h = 190, padL = 50, padB = 24, padT = 12;
+  const maxIncome = Math.max.apply(null, data.map(d => d.income));
+  const maxCum = Math.max.apply(null, data.map(d => d.cumulative));
+  const max = Math.max(maxIncome, maxCum) * 1.1;
+  const gap = (w - padL - 20) / data.length;
+  const barW = gap * 0.5;
+  let gridLines = "", bars = "", labels = "", linePoints = [], dots = "";
+  const steps = 4;
+  for (let s = 0; s <= steps; s++) {
+    const y = padT + (h - padT - padB) * (1 - s / steps);
+    const val = Math.round((max * s) / steps);
+    gridLines += '<line x1="' + padL + '" y1="' + y + '" x2="' + w + '" y2="' + y + '" stroke="#E3DAC5" stroke-width="1"/>';
+    gridLines += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#8A8272">' + Math.round(val/1000) + 'k</text>';
+  }
+  data.forEach((d, i) => {
+    const barH = (h - padT - padB) * (d.income / max);
+    const x = padL + 10 + i * gap + (gap - barW) / 2;
+    const y = h - padB - barH;
+    bars += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="3" fill="#D9C696"><title>Annual: ' + currency(d.income) + '</title></rect>';
+    labels += '<text x="' + (x + barW / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="11" fill="#8A8272">' + d.year.replace("Year ", "Y") + '</text>';
+    const cy = h - padB - (h - padT - padB) * (d.cumulative / max);
+    const cx = x + barW / 2;
+    linePoints.push(cx + "," + cy);
+    dots += '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" fill="#5C1B2C"><title>Cumulative: ' + currency(d.cumulative) + '</title></circle>';
+  });
+  const polyline = '<polyline points="' + linePoints.join(" ") + '" fill="none" stroke="#5C1B2C" stroke-width="2"/>';
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:190px;" preserveAspectRatio="xMidYMid meet">' + gridLines + bars + polyline + dots + labels + '</svg>';
+}
+
+/* ---------------------------------- RENDER: LANDING ---------------------------------- */
+function renderLanding() {
+  return (
+    '<div class="page">' +
+      '<nav class="nav">' +
+        '<div class="monogram sm"><div class="letters"><span class="M">M</span><span class="L">L</span></div><div class="word">MAISON LUMIÈRE</div></div>' +
+        '<button class="btn-outline desktop-only" onclick="goTo(\'login\')">Investor Login ' + icon('arrowRight', 14) + '</button>' +
+        '<button class="hamburger" onclick="toggleMobileMenu()">' + icon(state.mobileMenuOpen ? 'x' : 'menu', 22) + '</button>' +
+      '</nav>' +
+      '<div class="mobile-menu' + (state.mobileMenuOpen ? ' open' : '') + '">' +
+        '<button onclick="goTo(\'login\')" style="text-align:left;font-weight:500;color:var(--gold);background:none;border:none;">Investor Login →</button>' +
+      '</div>' +
+      '<section class="hero">' +
+        '<p class="eyebrow">PRIVATE REAL ESTATE INVESTMENT</p>' +
+        '<h1 class="serif">Own a fraction of the world\'s most desired addresses</h1>' +
+        '<div style="margin-bottom:24px;">' +
+          '<p class="tagline lg"><span class="own-more">Own <b>M</b>ore,</span> <span class="do-less">do <b>L</b>ess</span></p>' +
+        '</div>' +
+        '<p class="desc">Maison Lumière curates a portfolio of trophy short-let residences across the world\'s finest coastlines and capitals — funded by a select circle of investors, managed entirely on your behalf.</p>' +
+        '<button class="btn-dark" onclick="goTo(\'login\')">Investor Login</button>' +
+      '</section>' +
+    '</div>'
+  );
+}
+
+/* ---------------------------------- RENDER: LOGIN ---------------------------------- */
+function renderLogin() {
+  return (
+    '<div class="login-wrap">' +
+      '<div class="login-card">' +
+        '<div class="monogram lg" style="margin-bottom:40px;cursor:pointer;" onclick="goTo(\'landing\')">' +
+          '<div class="letters"><span class="M">M</span><span class="L">L</span></div><div class="word">MAISON LUMIÈRE</div>' +
+        '</div>' +
+        '<div class="login-box">' +
+          '<h1 class="serif">Investor Portal</h1>' +
+          '<p class="sub">Sign in to view your portfolio</p>' +
+          '<label class="field-label">Email address</label>' +
+          '<div class="field">' + icon('mail', 15) + '<input type="text" placeholder="you@email.com" /></div>' +
+          '<label class="field-label">Password</label>' +
+          '<div class="field">' + icon('lock', 15) + '<input type="password" placeholder="••••••••" /></div>' +
+          '<button class="signin-btn" onclick="goTo(\'dashboard\')">' + icon('key', 14) + ' Sign In</button>' +
+          '<p class="demo-note">Demo mode — any email and password will work.</p>' +
+        '</div>' +
+        '<button class="back-link" onclick="goTo(\'landing\')">← Back to homepage</button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+/* ---------------------------------- RENDER: DASHBOARD ---------------------------------- */
+function renderDashboard() {
+  const unit = UNITS.find(u => u.id === state.unitId);
+  const isOperating = unit.status === "operating";
+  const totalInvested = UNITS.reduce((s, u) => s + u.investment, 0);
+  const fiveYearTotal = unit.projections[4].cumulative;
+  const avgAnnual = Math.round(fiveYearTotal / 5);
+  const paybackYears = (unit.investment / avgAnnual).toFixed(1);
+  const netYield = ((avgAnnual / unit.investment) * 100).toFixed(1);
+
+  let statCards = '<div class="stat-card"><div class="label-row">' + icon('wallet', 14) + '<span class="label">Your Investment</span></div><div class="value serif">' + currency(unit.investment) + '</div><div class="sub">' + unit.ownership + '% ownership</div></div>';
+
+  if (isOperating) {
+    statCards +=
+      '<div class="stat-card"><div class="label-row">' + icon('star', 14) + '<span class="label">Guest Rating</span></div><div class="value serif">' + unit.guestRating.toFixed(1) + '</div><div class="sub">' + unit.reviewCount + ' reviews</div></div>' +
+      '<div class="stat-card"><div class="label-row">' + icon('dollar', 14) + '<span class="label">Today\'s Income</span></div><div class="value serif">' + currency(unit.dailyIncomeAvg) + '</div><div class="sub">Avg. per day</div></div>' +
+      '<div class="stat-card"><div class="label-row">' + icon('calendar', 14) + '<span class="label">Booking Status</span></div><div class="value serif">' + (unit.currentlyBooked ? "Booked" : "Vacant") + '</div><div class="sub">' + (unit.currentlyBooked ? "Checkout " + unit.guestCheckout : "Available tonight") + '</div></div>';
+  } else {
+    statCards +=
+      '<div class="stat-card"><div class="label-row">' + icon('percent', 14) + '<span class="label">Ownership Share</span></div><div class="value serif">' + unit.ownership + '%</div><div class="sub">Of this property</div></div>' +
+      '<div class="stat-card"><div class="label-row">' + icon('clock', 14) + '<span class="label">Est. Opening</span></div><div class="value serif">' + unit.estOpening + '</div><div class="sub">Projected completion</div></div>' +
+      '<div class="stat-card"><div class="label-row">' + icon('dollar', 14) + '<span class="label">Est. Daily Income</span></div><div class="value serif">' + currency(unit.estDailyIncome) + '</div><div class="sub">Once operating</div></div>';
+  }
+
+  const progressRow = isOperating
+    ? '<div class="progress-row"><div class="top"><span>Occupancy this month</span><span class="num">' + unit.occupancyRate + '%</span></div><div class="progress-track"><div class="progress-fill" style="width:' + unit.occupancyRate + '%;"></div></div></div>'
+    : '<div class="progress-row"><div class="top"><span>Construction &amp; funding progress</span><span class="num">' + unit.fundingProgress + '%</span></div><div class="progress-track"><div class="progress-fill" style="width:' + unit.fundingProgress + '%;"></div></div></div>';
+
+  let leftCol;
+  if (isOperating) {
+    let calCells = "";
+    unit.calendar.forEach((booked, i) => {
+      calCells += '<div class="cal-cell" style="background:' + (booked ? '#B08D46' : '#EFEAD9') + ';color:' + (booked ? '#FFFFFF' : '#8A8272') + ';" title="' + (booked ? 'Booked' : 'Vacant') + '">' + (i + 1) + '</div>';
+    });
+    leftCol =
+      '<div class="card">' +
+        '<div class="card-head"><h3 style="margin:0;">Monthly income</h3><span class="amt">' + currency(unit.monthlyIncomeCurrent) + '</span></div>' +
+        barChartSVG(unit.monthlyHistory) +
+      '</div>' +
+      '<div class="card">' +
+        '<h3>Next 30 days</h3>' +
+        '<div class="cal-grid">' + calCells + '</div>' +
+        '<div class="legend"><span class="dot"><span class="sq" style="background:#B08D46;"></span>Booked</span><span class="dot"><span class="sq" style="background:#EFEAD9;"></span>Vacant</span></div>' +
+      '</div>';
+  } else {
+    leftCol =
+      '<div class="card placeholder-card">' +
+        icon('clock', 22) +
+        '<p class="t">Bookings begin at opening</p>' +
+        '<p class="d">Income and occupancy tracking activate once ' + unit.name + ' welcomes its first guests, est. ' + unit.estOpening + '.</p>' +
+      '</div>';
+  }
+
+  let projTable = "";
+  unit.projections.forEach(p => {
+    projTable += '<div class="cell"><div class="yr">' + p.year.replace("Year ", "Y") + '</div><div class="amt">' + currency(p.income) + '</div></div>';
+  });
+
+  const rightCol =
+    '<div class="card">' +
+      '<h3>5-year income projection</h3>' +
+      projectionChartSVG(unit.projections) +
+      '<div class="proj-table">' + projTable + '</div>' +
+    '</div>' +
+    '<div class="card">' +
+      '<h3>Investment summary</h3>' +
+      '<div class="row"><span class="k">Capital invested</span><span class="v">' + currency(unit.investment) + '</span></div>' +
+      '<div class="row"><span class="k">Ownership share</span><span class="v">' + unit.ownership + '%</span></div>' +
+      '<div class="row"><span class="k">Avg. annual income (5yr)</span><span class="v">' + currency(avgAnnual) + '</span></div>' +
+      '<div class="row"><span class="k">Est. net annual yield</span><span class="v">' + netYield + '% ' + icon('arrowUpRight', 12, 'color:#3F6B2C;vertical-align:-1px;') + '</span></div>' +
+      '<div class="row"><span class="k">Est. payback period</span><span class="v">' + paybackYears + ' years</span></div>' +
+      '<div class="row total"><span class="k">Projected 5-year total return</span><span class="v serif">' + currency(fiveYearTotal) + '</span></div>' +
+    '</div>';
+
+  let payoutsSection = "";
+  if (isOperating) {
+    payoutsSection =
+      '<div class="grid-2" style="margin-top:16px;">' +
+        '<div class="card">' +
+          '<h3>' + icon('piggyBank', 14) + ' Payouts &amp; distributions</h3>' +
+          '<div class="row"><span class="k">Last payout</span><span class="v">' + currency(unit.lastPayoutAmount) + ' · ' + unit.lastPayoutDate + '</span></div>' +
+          '<div class="row"><span class="k">Next payout</span><span class="v">' + icon('calendarCheck', 12, 'color:#B08D46;vertical-align:-2px;') + ' ' + unit.nextPayoutDate + '</span></div>' +
+          '<div class="row total"><span class="k">Lifetime distributions received</span><span class="v serif">' + currency(unit.lifetimeDistributions) + '</span></div>' +
+          '<p style="font-size:12px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--taupe);">' + unit.manager + '</p>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h3>' + icon('receipt', 14) + ' This month\'s income breakdown</h3>' +
+          '<div class="row"><span class="k">Gross booking revenue</span><span class="v">' + currency(unit.grossRevenueMonthly) + '</span></div>' +
+          '<div class="row"><span class="k">Property management fee</span><span>-' + currency(unit.managementFee) + '</span></div>' +
+          '<div class="row"><span class="k">Cleaning &amp; turnover fees</span><span>-' + currency(unit.cleaningFees) + '</span></div>' +
+          '<div class="row"><span class="k">Maintenance reserve</span><span>-' + currency(unit.reserveFee) + '</span></div>' +
+          '<div class="row total"><span class="k">Your net payout</span><span class="v serif">' + currency(unit.monthlyIncomeCurrent) + '</span></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  let tabs = "";
+  UNITS.forEach(u => {
+    tabs += '<button class="unit-tab' + (u.id === unit.id ? ' active' : '') + '" onclick="selectUnit(\'' + u.id + '\')">' + u.name + '</button>';
+  });
+
+  return (
+    '<div class="page">' +
+      '<div class="topbar">' +
+        '<div class="brand"><div class="mark"><span class="M">M</span><span class="L">L</span></div><div class="word desktop-only" style="display:inline-block;">MAISON LUMIÈRE</div></div>' +
+        '<div class="right">' +
+          '<div class="desktop-only" style="display:block;"><div class="investor-name">' + INVESTOR_NAME + '</div><div class="portfolio-value">Portfolio: ' + currency(totalInvested) + '</div></div>' +
+          '<div class="avatar">AG</div>' +
+          '<button class="logout-btn" onclick="goTo(\'landing\')">' + icon('logout', 15) + '<span class="desktop-only" style="display:inline;">Log out</span></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="dash-body">' +
+        '<div class="unit-switcher">' + tabs + '</div>' +
+        '<div class="unit-header">' +
+          '<div><h1 class="serif">' + unit.name + '</h1><div class="loc">' + icon('mapPin', 13) + ' ' + unit.location + '</div></div>' +
+          '<span class="status-badge ' + unit.status + '">' + icon(isOperating ? 'checkCircle' : 'clock', 13) + (isOperating ? "Operating" : "In development") + '</span>' +
+        '</div>' +
+        '<div class="stat-grid">' + statCards + '</div>' +
+        progressRow +
+        '<div class="grid-2"><div class="col">' + leftCol + '</div><div class="col">' + rightCol + '</div></div>' +
+        payoutsSection +
+        '<p class="disclaimer">Projections are illustrative estimates based on historical performance and are not guaranteed.</p>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+/* ---------------------------------- ROOT RENDER ---------------------------------- */
+function render() {
+  const app = document.getElementById("app");
+  if (state.page === "login") app.innerHTML = renderLogin();
+  else if (state.page === "dashboard") app.innerHTML = renderDashboard();
+  else app.innerHTML = renderLanding();
+}
+
+render();
+</script>
+</body>
+</html>
