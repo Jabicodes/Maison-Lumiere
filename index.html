@@ -3,7 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Maison Lumière" />
+<meta name="theme-color" content="#F7F3EA" />
 <title>Maison Lumière — Investor Portal</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("ml_theme");
+      var theme = (saved === "light" || saved === "dark") ? saved
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  })();
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -15,11 +29,31 @@
     --wine: #5C1B2C;
     --taupe: #8A8272;
     --line: #E3DAC5;
-    --line-strong: hsl(43, 29%, 78%);
+    --line-strong: #D8CFB8;
     --green: #3F6B2C;
     --green-bg: #EAF1E4;
     --amber-bg: #F5EBD9;
     --amber-text: #8A6E33;
+    --surface: #FFFFFF;
+    --avatar-bg: #EFE7D2;
+    --cal-vacant-bg: #EFEAD9;
+  }
+  html[data-theme="dark"] {
+    --cream: #14110D;
+    --ink: #F3EEE1;
+    --gold: #D2A75E;
+    --gold-soft: #6B5A34;
+    --wine: #C2607A;
+    --taupe: #A79A82;
+    --line: #2E2820;
+    --line-strong: #3D362A;
+    --green: #7FB25C;
+    --green-bg: #1D2617;
+    --amber-bg: #2E2413;
+    --amber-text: #E0B770;
+    --surface: #1C1712;
+    --avatar-bg: #3A3020;
+    --cal-vacant-bg: #241F18;
   }
   * { box-sizing: border-box; }
   body {
@@ -27,11 +61,21 @@
     font-family: 'Inter', -apple-system, Segoe UI, Roboto, sans-serif;
     background: var(--cream);
     color: var(--ink);
+    transition: background-color .2s ease, color .2s ease;
   }
   .serif { font-family: 'Playfair Display', Georgia, serif; }
   a { color: inherit; text-decoration: none; }
   button { font-family: inherit; cursor: pointer; }
-  input { font-family: inherit; }
+  input, select { font-family: inherit; color: inherit; }
+  ::placeholder { color: var(--taupe); opacity: 1; }
+
+  .theme-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+    transition: border-color .15s, color .15s;
+  }
+  .theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
 
   .page { min-height: 100vh; }
   .hidden { display: none !important; }
@@ -70,7 +114,7 @@
   .btn-outline:hover { background: var(--ink); color: var(--cream); }
   .btn-dark {
     padding: 12px 28px; font-size: 13px; letter-spacing: 0.02em;
-    background: var(--ink); color: white; border: none; border-radius: 2px;
+    background: var(--ink); color: var(--cream); border: none; border-radius: 2px;
   }
   .btn-dark:hover { opacity: 0.9; }
 
@@ -88,7 +132,7 @@
   /* ---------- login ---------- */
   .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
   .login-card { width: 100%; max-width: 380px; }
-  .login-box { background: white; border: 1px solid var(--line); border-radius: 3px; padding: 32px; }
+  .login-box { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 32px; }
   .login-box h1 { text-align: center; font-size: 24px; margin: 0 0 4px; }
   .login-box .sub { text-align: center; font-size: 13px; color: var(--taupe); margin: 0 0 32px; }
   .field-label { font-size: 12px; letter-spacing: 0.02em; color: #5C564C; margin-bottom: 6px; display: block; }
@@ -100,7 +144,7 @@
   .field svg { flex-shrink: 0; color: var(--taupe); }
   .signin-btn {
     width: 100%; padding: 12px; font-size: 13px; border: none; border-radius: 2px;
-    background: var(--ink); color: white; display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--ink); color: var(--cream); display: flex; align-items: center; justify-content: center; gap: 8px;
   }
   .signin-btn:hover { opacity: 0.9; }
   .demo-note { text-align: center; font-size: 12px; color: var(--taupe); margin-top: 24px; }
@@ -109,7 +153,7 @@
   /* ---------- dashboard ---------- */
   .topbar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 24px; border-bottom: 1px solid var(--line); background: white;
+    padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--surface);
   }
   .topbar .brand { display: flex; align-items: center; gap: 12px; }
   .topbar .brand .mark { font-family: 'Playfair Display', serif; font-size: 24px; line-height: 1; display: flex; align-items: baseline; }
@@ -119,7 +163,7 @@
   .topbar .right { display: flex; align-items: center; gap: 20px; }
   .topbar .investor-name { font-size: 13px; font-weight: 500; text-align: right; }
   .topbar .portfolio-value { font-size: 11px; color: var(--taupe); text-align: right; }
-  .avatar { width: 36px; height: 36px; border-radius: 50%; background: #EFE7D2; color: var(--amber-text);
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--avatar-bg); color: var(--amber-text);
     display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; }
   .logout-btn { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--taupe); background: none; border: none; }
 
@@ -127,9 +171,9 @@
   .unit-switcher { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 24px; }
   .unit-tab {
     padding: 8px 16px; border-radius: 2px; font-size: 13px; white-space: nowrap;
-    border: 1px solid var(--line); background: white; color: var(--ink);
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   }
-  .unit-tab.active { background: var(--ink); color: white; border-color: var(--ink); }
+  .unit-tab.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 
   .unit-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
   .unit-header h1 { font-size: 26px; margin: 0; }
@@ -140,7 +184,7 @@
 
   .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
   @media (min-width: 768px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
-  .stat-card { background: white; border: 1px solid var(--line); border-radius: 3px; padding: 16px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 16px; }
   .stat-card .label-row { display: flex; align-items: center; gap: 8px; color: var(--taupe); margin-bottom: 8px; }
   .stat-card .label { font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; }
   .stat-card .value { font-family: 'Playfair Display', serif; font-size: 24px; }
@@ -156,7 +200,7 @@
   @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
   .col { display: flex; flex-direction: column; gap: 16px; }
 
-  .card { background: white; border: 1px solid var(--line); border-radius: 3px; padding: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 20px; }
   .card h3 { font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--taupe); margin: 0 0 16px; font-weight: 400; display: flex; align-items: center; gap: 8px; }
   .card .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   .card .card-head .amt { font-family: 'Playfair Display', serif; font-size: 20px; }
@@ -191,11 +235,147 @@
   .mobile-menu.open { display: flex; }
   .hamburger { display: inline-flex; background: none; border: none; }
   @media (min-width: 768px) { .hamburger { display: none; } }
+
+  /* ---------- role tabs (login) ---------- */
+  .role-tabs { display: flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; margin-bottom: 20px; }
+  .role-tab { flex: 1; padding: 10px; font-size: 13px; background: var(--surface); border: none; color: var(--taupe); border-right: 1px solid var(--line-strong); }
+  .role-tab:last-child { border-right: none; }
+  .role-tab.active { background: var(--ink); color: var(--cream); }
+
+  /* ---------- admin ---------- */
+  .admin-badge { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; background: var(--wine); color: white; padding: 4px 10px; border-radius: 2px; }
+  .admin-link { background: none; border: none; font-size: 12px; color: var(--taupe); text-decoration: underline; text-underline-offset: 2px; }
+  .investor-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 16px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .investor-card .who .name { font-weight: 500; font-size: 14px; }
+  .investor-card .who .email { font-size: 12px; color: var(--taupe); margin-top: 2px; }
+  .investor-card .stat { font-size: 12px; color: var(--taupe); }
+  .investor-card .stat b { color: var(--ink); font-weight: 500; font-family: 'Playfair Display', serif; font-size: 14px; }
+  .investor-card .actions { display: flex; gap: 8px; }
+
+  .form-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 20px; margin-bottom: 16px; }
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .form-grid.cols-2 { grid-template-columns: 1fr 1fr; } .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; } }
+  .form-field label { display: block; font-size: 11px; letter-spacing: 0.02em; color: var(--taupe); margin-bottom: 6px; }
+  .form-field input, .form-field select {
+    width: 100%; padding: 9px 10px; border: 1px solid var(--line-strong); border-radius: 2px;
+    font-size: 13px; background: var(--surface); color: var(--ink); outline: none;
+  }
+  .form-field input:focus, .form-field select:focus { border-color: var(--gold); }
+  .form-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .section-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 22px 0 12px; font-weight: 500; }
+  .section-label:first-child { margin-top: 0; }
+  .btn-small {
+    padding: 9px 16px; font-size: 12px; letter-spacing: 0.02em; border-radius: 2px;
+    border: 1px solid var(--ink); background: var(--ink); color: var(--cream); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-small.outline { background: var(--surface); color: var(--ink); }
+  .btn-small.danger { background: var(--surface); color: var(--wine); border-color: var(--wine); }
+  .btn-small:hover { opacity: 0.85; }
+
+  /* ---------- countdown / renovation ---------- */
+  .countdown-card { background: linear-gradient(135deg, var(--ink), #2A241C); color: var(--cream); border-radius: 3px; padding: 28px 20px; text-align: center; }
+  html[data-theme="dark"] .countdown-card { background: linear-gradient(135deg, #0D0B08, #221C13); }
+  .countdown-card .cd-eyebrow { font-size: 11px; letter-spacing: 0.25em; color: var(--gold-soft); margin-bottom: 14px; }
+  .countdown-card .cd-units { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+  .countdown-card .cd-unit { min-width: 58px; }
+  .countdown-card .cd-num { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--gold); line-height: 1; }
+  .countdown-card .cd-label { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); opacity: 0.6; margin-top: 6px; }
+  .countdown-card .cd-target { font-size: 12px; opacity: 0.75; }
+
+  .expense-row { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .expense-row:last-child { border-bottom: none; }
+  .expense-row .top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .expense-row .top .lbl { color: var(--ink); }
+  .expense-row .top .amt { color: var(--taupe); font-size: 12px; }
+  .expense-track { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .expense-fill { height: 5px; background: var(--wine); }
+  .expense-fill.over { background: #C0392B; }
+
+  /* ---------- calendar filter ---------- */
+  .cal-filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .cal-chip { padding: 6px 12px; font-size: 11.5px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--surface); color: var(--taupe); }
+  .cal-chip.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .cal-range-inputs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .cal-range-inputs input[type="date"] { padding: 7px 8px; border: 1px solid var(--line-strong); border-radius: 2px; font-size: 12px; background: var(--surface); color: var(--ink); }
+  .cal-summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .cal-summary .c { text-align: center; }
+  .cal-summary .c .n { font-family: 'Playfair Display', serif; font-size: 17px; }
+  .cal-summary .c .l { font-size: 10px; color: var(--taupe); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 2px; }
+  .cal-cell.booked-fade { background: var(--gold-soft) !important; }
+
+  /* ---------- dividends ---------- */
+  .dividend-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 3px; background: var(--green-bg); margin-bottom: 14px; flex-wrap: wrap; }
+  .dividend-hero .lbl { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
+  .dividend-hero .amt { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--green); }
+  .dividend-list .d-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .dividend-list .d-row:last-child { border-bottom: none; }
+  .dividend-list .d-row .m { color: var(--taupe); }
+  .dividend-list .d-row .a { font-weight: 500; }
+
+  /* ---------- chat widget ---------- */
+  .chat-fab {
+    position: fixed; bottom: 22px; right: 22px; width: 54px; height: 54px; border-radius: 50%;
+    background: var(--ink); color: var(--cream); border: none; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25); z-index: 60;
+  }
+  .chat-fab .dot { position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--wine); border: 2px solid var(--cream); }
+  .chat-panel {
+    position: fixed; bottom: 90px; right: 22px; width: min(340px, calc(100vw - 32px)); max-height: min(480px, calc(100vh - 130px));
+    background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    display: flex; flex-direction: column; overflow: hidden; z-index: 60;
+  }
+  .chat-panel .ch-head { background: var(--ink); color: var(--cream); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .chat-panel .ch-head .t { font-size: 13px; font-weight: 500; }
+  .chat-panel .ch-head .s { font-size: 11px; opacity: 0.65; margin-top: 2px; }
+  .chat-panel .ch-close { background: none; border: none; color: var(--cream); opacity: 0.8; }
+  .chat-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--cream); }
+  .chat-msg { max-width: 80%; padding: 9px 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.5; }
+  .chat-msg.them { background: var(--surface); border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 3px; }
+  .chat-msg.me { background: var(--ink); color: var(--cream); align-self: flex-end; border-bottom-right-radius: 3px; }
+  .chat-msg .time { display: block; font-size: 9px; opacity: 0.55; margin-top: 4px; }
+  .chat-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; background: var(--cream); }
+  .chat-quick button { font-size: 11px; padding: 6px 10px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+  .chat-input-row { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
+  .chat-input-row input { flex: 1; border: 1px solid var(--line-strong); border-radius: 20px; padding: 9px 14px; font-size: 12.5px; background: var(--cream); color: var(--ink); outline: none; }
+  .chat-input-row button { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--cream); border: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  /* ---------- admin inbox ---------- */
+  .admin-tabs { display: flex; gap: 6px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .admin-tabbtn { padding: 10px 16px; font-size: 13px; background: none; border: none; color: var(--taupe); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .admin-tabbtn.active { color: var(--ink); border-bottom-color: var(--gold); font-weight: 500; }
+  .inbox-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; margin-bottom: 8px; gap: 10px; flex-wrap: wrap; }
+  .inbox-row .who { font-size: 13px; font-weight: 500; }
+  .inbox-row .prev { font-size: 12px; color: var(--taupe); margin-top: 2px; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .unread-badge { background: var(--wine); color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 10px; }
+
+  .metric-note { font-size: 11px; color: var(--taupe); margin-top: 2px; }
+
+  /* ---------- booking toast ---------- */
+  .booking-toast {
+    position: fixed; bottom: 22px; left: 22px; max-width: 300px; z-index: 70;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 12px 12px 14px; display: flex; gap: 10px; align-items: flex-start;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.16);
+    transform: translateY(16px); opacity: 0; pointer-events: none;
+    transition: transform .35s ease, opacity .35s ease;
+  }
+  .booking-toast.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .booking-toast .bt-emoji { font-size: 20px; line-height: 1; flex-shrink: 0; }
+  .booking-toast .bt-text { font-size: 12.5px; line-height: 1.4; }
+  .booking-toast .bt-text b { font-weight: 600; }
+  .booking-toast .bt-text .loc { font-size: 11px; color: var(--taupe); margin-top: 3px; display: flex; align-items: center; gap: 4px; }
+  .booking-toast .bt-close { margin-left: 6px; background: none; border: none; color: var(--taupe); flex-shrink: 0; padding: 2px; }
+  .booking-toast .bt-close:hover { color: var(--ink); }
+  @media (max-width: 480px) { .booking-toast { left: 12px; right: 12px; max-width: none; bottom: 12px; } }
 </style>
 </head>
 <body>
 
 <div id="app"></div>
+<div id="booking-toast-mount"></div>
 
 <script>
 /* ---------------------------------- ICON PATHS ---------------------------------- */
@@ -219,6 +399,13 @@ const ICONS = {
   mapPin: "M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
   checkCircle: "M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4L12 14.01l-3-3",
   arrowUpRight: "M7 17L17 7M7 7h10v10",
+  sun: "M12 17a5 5 0 100-10 5 5 0 000 10zM12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42",
+  moon: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z",
+  chat: "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",
+  send: "M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z",
+  inbox: "M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+  trend: "M23 6l-9.5 9.5-5-5L1 18M17 6h6v6",
+  filter: "M22 3H2l8 9.46V19l4 2v-8.54L22 3z",
 };
 function icon(name, size, extraStyle) {
   size = size || 14;
@@ -228,7 +415,12 @@ function icon(name, size, extraStyle) {
 }
 
 /* ---------------------------------- DATA ---------------------------------- */
-const UNITS = [
+const ADMIN_ACCOUNT = { email: "admin@maisonlumiere.com", password: "admin123", name: "Admin Team" };
+
+const SEED_INVESTORS = [
+  {
+  id: "aly", name: "Aly Gumapac", email: "aly@email.com", password: "demo123", initials: "AG",
+  units: [
   {
     id: "solene", name: "Villa Solène", location: "Saint-Tropez, France", status: "operating",
     investment: 185000, ownership: 12.5, fundingProgress: 100,
@@ -278,6 +470,14 @@ const UNITS = [
     monthlyIncomeCurrent: null, occupancyRate: null,
     monthlyHistory: [], calendar: [],
     estOpening: "Mar 2027", estDailyIncome: 410,
+    renovationTargetDate: "2027-03-15",
+    renovationExpenses: [
+      { label: "Design & Architecture", budgeted: 18000, spent: 18000 },
+      { label: "Permits & Legal", budgeted: 9000, spent: 8200 },
+      { label: "Structural & Construction", budgeted: 142000, spent: 96500 },
+      { label: "Interiors & Furnishing", budgeted: 52000, spent: 14000 },
+      { label: "Contingency Reserve", budgeted: 21000, spent: 0 }
+    ],
     projections: [
       { year: "Year 1", income: 58900, cumulative: 58900 },
       { year: "Year 2", income: 96200, cumulative: 155100 },
@@ -286,23 +486,371 @@ const UNITS = [
       { year: "Year 5", income: 116300, cumulative: 482900 }
     ]
   }
+  ]
+  },
+  {
+    id: "marco", name: "Marco Villanueva", email: "marco@email.com", password: "demo123", initials: "MV",
+    units: [
+      {
+        id: "marco-zahra", name: "Riad Zahra", location: "Marrakech, Morocco", status: "operating",
+        investment: 72000, ownership: 9, fundingProgress: 100,
+        dailyIncomeAvg: 150, currentlyBooked: true, guestCheckout: "Aug 4",
+        monthlyIncomeCurrent: 3200, occupancyRate: 68,
+        guestRating: 4.8, reviewCount: 61, manager: "Yasmine El Amrani, on-site manager",
+        grossRevenueMonthly: 4050, managementFee: 607.5, cleaningFees: 140, reserveFee: 60,
+        lastPayoutDate: "Jul 5", lastPayoutAmount: 3200, nextPayoutDate: "Aug 5", lifetimeDistributions: 21400,
+        monthlyHistory: [
+          { m: "Feb", income: 2300 }, { m: "Mar", income: 2600 }, { m: "Apr", income: 2900 },
+          { m: "May", income: 3050 }, { m: "Jun", income: 3400 }, { m: "Jul", income: 3200 }
+        ],
+        calendar: [1,1,0,0,1,1,0,1,1,0,0,1,1,1,0,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0],
+        projections: [
+          { year: "Year 1", income: 33800, cumulative: 33800 },
+          { year: "Year 2", income: 36100, cumulative: 69900 },
+          { year: "Year 3", income: 38600, cumulative: 108500 },
+          { year: "Year 4", income: 41200, cumulative: 149700 },
+          { year: "Year 5", income: 44000, cumulative: 193700 }
+        ]
+      }
+    ]
+  },
+  {
+    id: "elena", name: "Elena Bautista", email: "elena@email.com", password: "demo123", initials: "EB",
+    units: [
+      {
+        id: "elena-cortina", name: "The Cortina", location: "Lake Como, Italy", status: "construction",
+        investment: 310000, ownership: 18, fundingProgress: 55,
+        dailyIncomeAvg: null, currentlyBooked: null, guestCheckout: null,
+        monthlyIncomeCurrent: null, occupancyRate: null,
+        monthlyHistory: [], calendar: [],
+        estOpening: "Nov 2027", estDailyIncome: 520,
+        renovationTargetDate: "2027-11-01",
+        renovationExpenses: [
+          { label: "Design & Architecture", budgeted: 24000, spent: 24000 },
+          { label: "Permits & Legal", budgeted: 11000, spent: 11000 },
+          { label: "Structural & Construction", budgeted: 168000, spent: 61000 },
+          { label: "Interiors & Furnishing", budgeted: 61000, spent: 6000 },
+          { label: "Contingency Reserve", budgeted: 26000, spent: 0 }
+        ],
+        projections: [
+          { year: "Year 1", income: 71200, cumulative: 71200 },
+          { year: "Year 2", income: 116400, cumulative: 187600 },
+          { year: "Year 3", income: 124100, cumulative: 311700 },
+          { year: "Year 4", income: 132300, cumulative: 444000 },
+          { year: "Year 5", income: 141000, cumulative: 585000 }
+        ]
+      }
+    ]
+  }
 ];
 
-const INVESTOR_NAME = "Aly Gumapac";
+function loadInvestors() {
+  try {
+    const raw = localStorage.getItem("ml_investors");
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(SEED_INVESTORS));
+}
+function saveInvestors() {
+  try { localStorage.setItem("ml_investors", JSON.stringify(INVESTORS)); } catch (e) {}
+}
+function resetDemoData() {
+  if (!confirm("Reset all investor and property data back to the original demo values? This cannot be undone.")) return;
+  try { localStorage.removeItem("ml_investors"); } catch (e) {}
+  INVESTORS = JSON.parse(JSON.stringify(SEED_INVESTORS));
+  render();
+}
+let INVESTORS = loadInvestors();
+
+function getInvestor() {
+  return INVESTORS.find(i => i.id === state.investorId) || INVESTORS[0];
+}
+function getSelectedAdminInvestor() {
+  return INVESTORS.find(i => i.id === state.admin.selectedInvestorId);
+}
+function slugify(s) {
+  return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+function newUnitTemplate(investorId, data) {
+  const id = investorId + "-" + slugify(data.name) + "-" + Date.now().toString(36).slice(-4);
+  const base = {
+    id: id, name: data.name, location: data.location, status: data.status,
+    investment: Number(data.investment) || 0, ownership: Number(data.ownership) || 0,
+    fundingProgress: data.status === "operating" ? 100 : (Number(data.fundingProgress) || 0),
+    monthlyHistory: [], calendar: data.status === "operating" ? Array(30).fill(0) : [],
+    projections: [1,2,3,4,5].map(n => ({ year: "Year " + n, income: 0, cumulative: 0 }))
+  };
+  if (data.status === "operating") {
+    Object.assign(base, {
+      dailyIncomeAvg: 0, currentlyBooked: false, guestCheckout: null,
+      monthlyIncomeCurrent: 0, occupancyRate: 0, guestRating: 0, reviewCount: 0, manager: "",
+      grossRevenueMonthly: 0, managementFee: 0, cleaningFees: 0, reserveFee: 0,
+      lastPayoutDate: "—", lastPayoutAmount: 0, nextPayoutDate: "—", lifetimeDistributions: 0
+    });
+  } else {
+    Object.assign(base, {
+      dailyIncomeAvg: null, currentlyBooked: null, guestCheckout: null,
+      monthlyIncomeCurrent: null, occupancyRate: null,
+      estOpening: data.estOpening || "TBD", estDailyIncome: Number(data.estDailyIncome) || 0,
+      renovationTargetDate: data.renovationTargetDate || "",
+      renovationExpenses: [
+        { label: "Design & Architecture", budgeted: 0, spent: 0 },
+        { label: "Permits & Legal", budgeted: 0, spent: 0 },
+        { label: "Structural & Construction", budgeted: 0, spent: 0 },
+        { label: "Interiors & Furnishing", budgeted: 0, spent: 0 },
+        { label: "Contingency Reserve", budgeted: 0, spent: 0 }
+      ]
+    });
+  }
+  return base;
+}
 
 function currency(n) {
   if (n === null || n === undefined) return "—";
   return new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 }).format(n);
 }
 
+/* ---------------------------------- THEME ---------------------------------- */
+function loadTheme() {
+  try {
+    const saved = localStorage.getItem("ml_theme");
+    if (saved === "light" || saved === "dark") return saved;
+  } catch (e) {}
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+  } catch (e) {}
+  return "light";
+}
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", state.theme === "dark" ? "#14110D" : "#F7F3EA");
+}
+function toggleTheme() {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("ml_theme", state.theme); } catch (e) {}
+  applyTheme();
+  render();
+}
+function themeToggleBtn() {
+  const isDark = state.theme === "dark";
+  return '<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle light / dark mode">' + icon(isDark ? "sun" : "moon", 16) + '</button>';
+}
+
 /* ---------------------------------- STATE ---------------------------------- */
-const state = { page: "landing", unitId: UNITS[0].id, mobileMenuOpen: false };
+const state = {
+  page: "landing", mobileMenuOpen: false, theme: loadTheme(),
+  loginRole: "investor", investorId: null, unitId: null,
+  admin: { view: "list", selectedInvestorId: null, selectedUnitId: null, editingUnit: false, addingUnit: false, addingInvestor: false, chatInvestorId: null },
+  chatOpen: false,
+  calFilter: "30", calFrom: "", calTo: ""
+};
+
+/* ---------------------------------- CHAT SUPPORT ---------------------------------- */
+function loadChat(investorId) {
+  try {
+    const raw = localStorage.getItem("ml_chat_" + investorId);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return [
+    { from: "admin", text: "Welcome to Maison Lumière Support. How can we help with your portfolio today?", time: "Just now" }
+  ];
+}
+function saveChat(investorId, thread) {
+  try { localStorage.setItem("ml_chat_" + investorId, JSON.stringify(thread)); } catch (e) {}
+}
+function nowTime() {
+  return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+function toggleChat() {
+  state.chatOpen = !state.chatOpen;
+  render();
+}
+const FAQ_REPLIES = {
+  "When is my next payout?": "Payouts are disbursed monthly, typically on the 5th, directly reflecting your ownership share of net operating income. Check the Payouts & Distributions card on your property for the exact date.",
+  "How is my dividend calculated?": "Your dividend equals gross booking revenue, less management fees, cleaning & turnover costs, and the maintenance reserve, multiplied by your ownership percentage in that property.",
+  "What's the renovation status?": "You can track live renovation spend and the opening countdown right on your property's dashboard card. Our team updates figures as milestones are completed.",
+  "How do I update my details?": "For account or banking detail changes, please reply here with your request and our investor relations team will follow up within one business day."
+};
+function sendChatMessage(investorId, text, from) {
+  const thread = loadChat(investorId);
+  thread.push({ from: from, text: text, time: nowTime() });
+  if (from === "investor") {
+    const auto = FAQ_REPLIES[text] || "Thanks for your message — our investor relations team will get back to you shortly.";
+    thread.push({ from: "admin", text: auto, time: nowTime() });
+  }
+  saveChat(investorId, thread);
+  return thread;
+}
+function chatSend() {
+  const el = document.getElementById("chat-input");
+  const text = (el && el.value || "").trim();
+  if (!text) return;
+  sendChatMessage(state.investorId, text, "investor");
+  if (el) el.value = "";
+  render();
+  setTimeout(() => {
+    const body = document.getElementById("chat-body");
+    if (body) body.scrollTop = body.scrollHeight;
+  }, 0);
+}
+function chatQuickReply(q) {
+  sendChatMessage(state.investorId, q, "investor");
+  render();
+  setTimeout(() => {
+    const body = document.getElementById("chat-body");
+    if (body) body.scrollTop = body.scrollHeight;
+  }, 0);
+}
+function chatWidgetHTML() {
+  if (!state.investorId) return "";
+  const thread = loadChat(state.investorId);
+  let panel = "";
+  if (state.chatOpen) {
+    let msgs = "";
+    thread.forEach(m => {
+      msgs += '<div class="chat-msg ' + (m.from === "investor" ? "me" : "them") + '">' + esc(m.text) + '<span class="time">' + esc(m.time) + '</span></div>';
+    });
+    let quick = "";
+    Object.keys(FAQ_REPLIES).forEach(q => { quick += '<button onclick="chatQuickReply(' + JSON.stringify(q) + ')">' + esc(q) + '</button>'; });
+    panel =
+      '<div class="chat-panel">' +
+        '<div class="ch-head"><div><div class="t">Investor Support</div><div class="s">Usually replies within a few hours</div></div><button class="ch-close" onclick="toggleChat()">' + icon('x', 16) + '</button></div>' +
+        '<div class="chat-body" id="chat-body">' + msgs + '</div>' +
+        '<div class="chat-quick">' + quick + '</div>' +
+        '<div class="chat-input-row"><input id="chat-input" type="text" placeholder="Type a message…" onkeydown="if(event.key===\'Enter\')chatSend()" /><button onclick="chatSend()">' + icon('send', 15) + '</button></div>' +
+      '</div>';
+  }
+  return panel + '<button class="chat-fab" onclick="toggleChat()" aria-label="Support chat">' + icon(state.chatOpen ? 'x' : 'chat', 22) + (state.chatOpen ? '' : '<span class="dot"></span>') + '</button>';
+}
+
+/* ---------------------------------- COUNTDOWN TIMER ---------------------------------- */
+function formatDateLong(iso) {
+  try { return new Date(iso + "T00:00:00").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); } catch (e) { return iso; }
+}
+function countdownCardHTML(targetDateStr) {
+  return (
+    '<div class="countdown-card" id="cd-card" data-target="' + esc(targetDateStr) + '">' +
+      '<div class="cd-eyebrow">STILL RENOVATING · OPENING COUNTDOWN</div>' +
+      '<div class="cd-units">' +
+        '<div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-label">Days</div></div>' +
+        '<div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-label">Hrs</div></div>' +
+        '<div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-label">Min</div></div>' +
+        '<div class="cd-unit"><div class="cd-num" id="cd-s">--</div><div class="cd-label">Sec</div></div>' +
+      '</div>' +
+      '<div class="cd-target">Target opening: ' + formatDateLong(targetDateStr) + '</div>' +
+    '</div>'
+  );
+}
+function tickCountdown() {
+  const card = document.getElementById("cd-card");
+  if (!card) return;
+  const targetAttr = card.getAttribute("data-target");
+  if (!targetAttr) return;
+  const target = new Date(targetAttr + "T00:00:00").getTime();
+  let diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+  const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+  const m = Math.floor(diff / 60000); diff -= m * 60000;
+  const s = Math.floor(diff / 1000);
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v).padStart(2, "0"); };
+  set("cd-d", d); set("cd-h", h); set("cd-m", m); set("cd-s", s);
+}
+setInterval(tickCountdown, 1000);
+
+/* ---------------------------------- LIVE BOOKING NOTIFICATIONS ---------------------------------- */
+let bookingFeedIdx = 0;
+function bookingFeedList() {
+  const items = [];
+  INVESTORS.forEach(inv => {
+    inv.units.forEach(u => {
+      if (u.status === "operating") {
+        items.push({ name: u.name, location: u.location, checkout: u.guestCheckout, amount: u.dailyIncomeAvg });
+      }
+    });
+  });
+  return items;
+}
+function relativeMinutesAgo() {
+  const options = [2, 4, 7, 11, 15, 22, 34];
+  return options[Math.floor(Math.random() * options.length)];
+}
+function bookingToastHTML(item) {
+  const mins = relativeMinutesAgo();
+  const checkoutText = item.checkout ? ("Checkout " + item.checkout) : "New reservation";
+  return (
+    '<div class="booking-toast" id="booking-toast">' +
+      '<span class="bt-emoji">🏡</span>' +
+      '<div class="bt-text"><b>' + esc(item.name) + '</b> was just booked' +
+        '<div class="loc">' + icon('mapPin', 11) + ' ' + esc(item.location) + ' · ' + esc(checkoutText) + '</div>' +
+        '<div class="loc" style="opacity:0.75;">' + mins + ' min ago' + (item.amount ? ' · ' + currency(item.amount) + '/night' : '') + '</div>' +
+      '</div>' +
+      '<button class="bt-close" onclick="hideBookingToast(true)">' + icon('x', 12) + '</button>' +
+    '</div>'
+  );
+}
+function hideBookingToast(clearMount) {
+  const t = document.getElementById("booking-toast");
+  if (t) t.classList.remove("show");
+  if (clearMount) {
+    setTimeout(() => {
+      const mount = document.getElementById("booking-toast-mount");
+      if (mount) mount.innerHTML = "";
+    }, 350);
+  }
+}
+function showNextBookingToast() {
+  if (state.page !== "landing" && state.page !== "login") return;
+  if (state.chatOpen) return;
+  const mount = document.getElementById("booking-toast-mount");
+  if (!mount) return;
+  const list = bookingFeedList();
+  if (!list.length) return;
+  const item = list[bookingFeedIdx % list.length];
+  bookingFeedIdx++;
+  mount.innerHTML = bookingToastHTML(item);
+  requestAnimationFrame(() => {
+    const t = document.getElementById("booking-toast");
+    if (t) t.classList.add("show");
+  });
+  setTimeout(() => { hideBookingToast(true); }, 5500);
+}
+setTimeout(showNextBookingToast, 1800);
+setInterval(showNextBookingToast, 9000);
+
+/* ---------------------------------- CALENDAR FILTER ---------------------------------- */
+function unitCalendarWithDates(unit) {
+  const n = (unit.calendar || []).length;
+  const today = new Date();
+  return unit.calendar.map((booked, i) => {
+    const d = new Date(today);
+    d.setDate(d.getDate() - (n - 1 - i));
+    const income = booked ? (unit.dailyIncomeAvg || 0) : 0;
+    return { date: d, booked: !!booked, income: income };
+  });
+}
+function setCalFilter(v) {
+  state.calFilter = v;
+  render();
+}
+function setCalRange() {
+  const f = document.getElementById("cal-from");
+  const t = document.getElementById("cal-to");
+  state.calFrom = f ? f.value : "";
+  state.calTo = t ? t.value : "";
+  state.calFilter = "custom";
+  render();
+}
 
 function goTo(page) {
   state.page = page;
   state.mobileMenuOpen = false;
   render();
   window.scrollTo(0, 0);
+  if (page !== "landing" && page !== "login") hideBookingToast(true);
 }
 function toggleMobileMenu() {
   state.mobileMenuOpen = !state.mobileMenuOpen;
@@ -310,6 +858,193 @@ function toggleMobileMenu() {
 }
 function selectUnit(id) {
   state.unitId = id;
+  render();
+}
+function setLoginRole(role) {
+  state.loginRole = role;
+  render();
+}
+function adminLoginShortcut() {
+  state.loginRole = "admin";
+  goTo("login");
+}
+function logout() {
+  state.investorId = null;
+  state.unitId = null;
+  state.admin.view = "list";
+  state.admin.selectedInvestorId = null;
+  state.admin.selectedUnitId = null;
+  state.admin.editingUnit = false;
+  state.admin.addingUnit = false;
+  state.admin.addingInvestor = false;
+  goTo("landing");
+}
+function signInInvestor() {
+  const emailEl = document.getElementById("login-email");
+  const email = ((emailEl && emailEl.value) || "").trim().toLowerCase();
+  let found = INVESTORS.find(inv => inv.email.toLowerCase() === email);
+  if (!found) found = INVESTORS[0];
+  state.investorId = found.id;
+  state.unitId = found.units[0] ? found.units[0].id : null;
+  goTo("dashboard");
+}
+function signInAdmin() {
+  state.admin.view = "list";
+  state.admin.selectedInvestorId = null;
+  state.admin.addingInvestor = false;
+  goTo("admin");
+}
+
+/* ---------------------------------- ADMIN ACTIONS ---------------------------------- */
+function openInvestorDetail(id) {
+  const inv = INVESTORS.find(i => i.id === id);
+  state.admin.view = "detail";
+  state.admin.selectedInvestorId = id;
+  state.admin.selectedUnitId = inv && inv.units[0] ? inv.units[0].id : null;
+  state.admin.editingUnit = false;
+  state.admin.addingUnit = false;
+  render();
+}
+function backToAdminList() {
+  state.admin.view = "list";
+  state.admin.selectedInvestorId = null;
+  render();
+}
+function toggleAddInvestor(v) {
+  state.admin.addingInvestor = v;
+  render();
+}
+function addInvestor() {
+  const name = document.getElementById("new-inv-name").value.trim();
+  const email = document.getElementById("new-inv-email").value.trim();
+  const password = document.getElementById("new-inv-password").value.trim() || "demo123";
+  if (!name || !email) return;
+  const id = slugify(name) + "-" + Math.random().toString(36).slice(2, 6);
+  const initials = name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  INVESTORS.push({ id: id, name: name, email: email, password: password, initials: initials, units: [] });
+  saveInvestors();
+  state.admin.addingInvestor = false;
+  render();
+}
+function deleteInvestor(id) {
+  if (!confirm("Remove this investor account? This cannot be undone.")) return;
+  INVESTORS = INVESTORS.filter(i => i.id !== id);
+  saveInvestors();
+  render();
+}
+function selectAdminUnit(id) {
+  state.admin.selectedUnitId = id;
+  state.admin.editingUnit = false;
+  state.admin.addingUnit = false;
+  render();
+}
+function toggleEditUnit(v) {
+  state.admin.editingUnit = v;
+  if (v) state.admin.addingUnit = false;
+  render();
+}
+function toggleAddUnit(v) {
+  state.admin.addingUnit = v;
+  if (v) state.admin.editingUnit = false;
+  render();
+}
+function onEditStatusChange() {
+  const inv = getSelectedAdminInvestor();
+  const unit = inv.units.find(u => u.id === state.admin.selectedUnitId);
+  const statusEl = document.getElementById("f_status");
+  document.getElementById("performance-fields").innerHTML = performanceFieldsHTML(unit, statusEl.value);
+}
+function saveUnitEdits() {
+  const inv = getSelectedAdminInvestor();
+  const unit = inv.units.find(u => u.id === state.admin.selectedUnitId);
+  const val = id => document.getElementById(id);
+  const num = id => { const el = val(id); return el ? (Number(el.value) || 0) : 0; };
+  const txt = id => { const el = val(id); return el ? el.value : ""; };
+
+  unit.name = txt("f_name") || unit.name;
+  unit.location = txt("f_location") || unit.location;
+  const newStatus = txt("f_status");
+  unit.status = newStatus;
+  unit.fundingProgress = num("f_fundingProgress");
+  unit.investment = num("f_investment");
+  unit.ownership = num("f_ownership");
+
+  if (newStatus === "operating") {
+    unit.guestRating = num("f_guestRating");
+    unit.reviewCount = num("f_reviewCount");
+    unit.dailyIncomeAvg = num("f_dailyIncomeAvg");
+    unit.occupancyRate = num("f_occupancyRate");
+    unit.monthlyIncomeCurrent = num("f_monthlyIncomeCurrent");
+    unit.grossRevenueMonthly = num("f_grossRevenueMonthly");
+    unit.managementFee = num("f_managementFee");
+    unit.cleaningFees = num("f_cleaningFees");
+    unit.reserveFee = num("f_reserveFee");
+    unit.lastPayoutAmount = num("f_lastPayoutAmount");
+    unit.lastPayoutDate = txt("f_lastPayoutDate");
+    unit.nextPayoutDate = txt("f_nextPayoutDate");
+    unit.lifetimeDistributions = num("f_lifetimeDistributions");
+    unit.manager = txt("f_manager");
+    if (unit.currentlyBooked === null || unit.currentlyBooked === undefined) unit.currentlyBooked = false;
+    if (!unit.calendar || !unit.calendar.length) unit.calendar = Array(30).fill(0);
+    if (!unit.monthlyHistory) unit.monthlyHistory = [];
+  } else {
+    unit.estOpening = txt("f_estOpening");
+    unit.estDailyIncome = num("f_estDailyIncome");
+    unit.renovationTargetDate = txt("f_renovationTargetDate");
+    if (!unit.renovationExpenses || !unit.renovationExpenses.length) {
+      unit.renovationExpenses = [
+        { label: "Design & Architecture", budgeted: 0, spent: 0 },
+        { label: "Permits & Legal", budgeted: 0, spent: 0 },
+        { label: "Structural & Construction", budgeted: 0, spent: 0 },
+        { label: "Interiors & Furnishing", budgeted: 0, spent: 0 },
+        { label: "Contingency Reserve", budgeted: 0, spent: 0 }
+      ];
+    }
+    unit.renovationExpenses.forEach((e, i) => {
+      const b = val("f_exp_b_" + i);
+      const s = val("f_exp_s_" + i);
+      if (b) e.budgeted = Number(b.value) || 0;
+      if (s) e.spent = Number(s.value) || 0;
+    });
+  }
+
+  let cumulative = 0;
+  unit.projections.forEach((p, i) => {
+    const income = num("f_proj_" + i);
+    cumulative += income;
+    p.income = income;
+    p.cumulative = cumulative;
+  });
+
+  saveInvestors();
+  state.admin.editingUnit = false;
+  render();
+}
+function addUnit() {
+  const inv = getSelectedAdminInvestor();
+  const name = document.getElementById("nu_name").value.trim();
+  if (!name) return;
+  const data = {
+    name: name,
+    location: document.getElementById("nu_location").value.trim() || "Location TBD",
+    status: document.getElementById("nu_status").value,
+    investment: document.getElementById("nu_investment").value,
+    ownership: document.getElementById("nu_ownership").value
+  };
+  const unit = newUnitTemplate(inv.id, data);
+  inv.units.push(unit);
+  saveInvestors();
+  state.admin.selectedUnitId = unit.id;
+  state.admin.addingUnit = false;
+  render();
+}
+function deleteUnit() {
+  const inv = getSelectedAdminInvestor();
+  if (!confirm("Delete this property from the investor's portfolio?")) return;
+  inv.units = inv.units.filter(u => u.id !== state.admin.selectedUnitId);
+  saveInvestors();
+  state.admin.selectedUnitId = inv.units[0] ? inv.units[0].id : null;
+  state.admin.editingUnit = false;
   render();
 }
 
@@ -325,15 +1060,15 @@ function barChartSVG(data, opts) {
   for (let s = 0; s <= steps; s++) {
     const y = padT + (h - padT - padB) * (1 - s / steps);
     const val = Math.round((max * s) / steps);
-    gridLines += '<line x1="' + padL + '" y1="' + y + '" x2="' + w + '" y2="' + y + '" stroke="#E3DAC5" stroke-width="1"/>';
-    gridLines += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#8A8272">' + Math.round(val/1000) + 'k</text>';
+    gridLines += '<line x1="' + padL + '" y1="' + y + '" x2="' + w + '" y2="' + y + '" style="stroke:var(--line);stroke-width:1;"/>';
+    gridLines += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" style="fill:var(--taupe);">' + Math.round(val/1000) + 'k</text>';
   }
   data.forEach((d, i) => {
     const barH = (h - padT - padB) * (d.income / max);
     const x = padL + 10 + i * gap + (gap - barW) / 2;
     const y = h - padB - barH;
-    bars += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="3" fill="' + (opts.color || '#B08D46') + '"><title>' + d.m + ': ' + currency(d.income) + '</title></rect>';
-    labels += '<text x="' + (x + barW / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="11" fill="#8A8272">' + d.m + '</text>';
+    bars += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="3" style="fill:' + (opts.color || 'var(--gold)') + ';"><title>' + d.m + ': ' + currency(d.income) + '</title></rect>';
+    labels += '<text x="' + (x + barW / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="11" style="fill:var(--taupe);">' + d.m + '</text>';
   });
   return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:160px;" preserveAspectRatio="xMidYMid meet">' + gridLines + bars + labels + '</svg>';
 }
@@ -350,21 +1085,21 @@ function projectionChartSVG(data) {
   for (let s = 0; s <= steps; s++) {
     const y = padT + (h - padT - padB) * (1 - s / steps);
     const val = Math.round((max * s) / steps);
-    gridLines += '<line x1="' + padL + '" y1="' + y + '" x2="' + w + '" y2="' + y + '" stroke="#E3DAC5" stroke-width="1"/>';
-    gridLines += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#8A8272">' + Math.round(val/1000) + 'k</text>';
+    gridLines += '<line x1="' + padL + '" y1="' + y + '" x2="' + w + '" y2="' + y + '" style="stroke:var(--line);stroke-width:1;"/>';
+    gridLines += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" style="fill:var(--taupe);">' + Math.round(val/1000) + 'k</text>';
   }
   data.forEach((d, i) => {
     const barH = (h - padT - padB) * (d.income / max);
     const x = padL + 10 + i * gap + (gap - barW) / 2;
     const y = h - padB - barH;
-    bars += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="3" fill="#D9C696"><title>Annual: ' + currency(d.income) + '</title></rect>';
-    labels += '<text x="' + (x + barW / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="11" fill="#8A8272">' + d.year.replace("Year ", "Y") + '</text>';
+    bars += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="3" style="fill:var(--gold-soft);"><title>Annual: ' + currency(d.income) + '</title></rect>';
+    labels += '<text x="' + (x + barW / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="11" style="fill:var(--taupe);">' + d.year.replace("Year ", "Y") + '</text>';
     const cy = h - padB - (h - padT - padB) * (d.cumulative / max);
     const cx = x + barW / 2;
     linePoints.push(cx + "," + cy);
-    dots += '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" fill="#5C1B2C"><title>Cumulative: ' + currency(d.cumulative) + '</title></circle>';
+    dots += '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" style="fill:var(--wine);"><title>Cumulative: ' + currency(d.cumulative) + '</title></circle>';
   });
-  const polyline = '<polyline points="' + linePoints.join(" ") + '" fill="none" stroke="#5C1B2C" stroke-width="2"/>';
+  const polyline = '<polyline points="' + linePoints.join(" ") + '" fill="none" style="stroke:var(--wine);stroke-width:2;"/>';
   return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:190px;" preserveAspectRatio="xMidYMid meet">' + gridLines + bars + polyline + dots + labels + '</svg>';
 }
 
@@ -374,11 +1109,18 @@ function renderLanding() {
     '<div class="page">' +
       '<nav class="nav">' +
         '<div class="monogram sm"><div class="letters"><span class="M">M</span><span class="L">L</span></div><div class="word">MAISON LUMIÈRE</div></div>' +
-        '<button class="btn-outline desktop-only" onclick="goTo(\'login\')">Investor Login ' + icon('arrowRight', 14) + '</button>' +
-        '<button class="hamburger" onclick="toggleMobileMenu()">' + icon(state.mobileMenuOpen ? 'x' : 'menu', 22) + '</button>' +
+        '<div style="display:flex;align-items:center;gap:12px;">' +
+          themeToggleBtn() +
+          '<div class="desktop-only" style="display:inline-flex;align-items:center;gap:16px;">' +
+            '<button class="admin-link" onclick="adminLoginShortcut()">Admin sign in</button>' +
+            '<button class="btn-outline" onclick="goTo(\'login\')">Investor Login ' + icon('arrowRight', 14) + '</button>' +
+          '</div>' +
+          '<button class="hamburger" onclick="toggleMobileMenu()">' + icon(state.mobileMenuOpen ? 'x' : 'menu', 22) + '</button>' +
+        '</div>' +
       '</nav>' +
       '<div class="mobile-menu' + (state.mobileMenuOpen ? ' open' : '') + '">' +
         '<button onclick="goTo(\'login\')" style="text-align:left;font-weight:500;color:var(--gold);background:none;border:none;">Investor Login →</button>' +
+        '<button onclick="adminLoginShortcut()" style="text-align:left;font-size:13px;color:var(--taupe);background:none;border:none;">Admin sign in →</button>' +
       '</div>' +
       '<section class="hero">' +
         '<p class="eyebrow">PRIVATE REAL ESTATE INVESTMENT</p>' +
@@ -395,21 +1137,29 @@ function renderLanding() {
 
 /* ---------------------------------- RENDER: LOGIN ---------------------------------- */
 function renderLogin() {
+  const isAdmin = state.loginRole === "admin";
   return (
     '<div class="login-wrap">' +
       '<div class="login-card">' +
-        '<div class="monogram lg" style="margin-bottom:40px;cursor:pointer;" onclick="goTo(\'landing\')">' +
+        '<div style="display:flex;justify-content:flex-end;margin-bottom:8px;">' + themeToggleBtn() + '</div>' +
+        '<div class="monogram lg" style="margin-bottom:32px;cursor:pointer;" onclick="goTo(\'landing\')">' +
           '<div class="letters"><span class="M">M</span><span class="L">L</span></div><div class="word">MAISON LUMIÈRE</div>' +
         '</div>' +
+        '<div class="role-tabs">' +
+          '<button class="role-tab' + (!isAdmin ? ' active' : '') + '" onclick="setLoginRole(\'investor\')">Investor</button>' +
+          '<button class="role-tab' + (isAdmin ? ' active' : '') + '" onclick="setLoginRole(\'admin\')">Admin</button>' +
+        '</div>' +
         '<div class="login-box">' +
-          '<h1 class="serif">Investor Portal</h1>' +
-          '<p class="sub">Sign in to view your portfolio</p>' +
+          '<h1 class="serif">' + (isAdmin ? "Admin Portal" : "Investor Portal") + '</h1>' +
+          '<p class="sub">' + (isAdmin ? "Sign in to manage investor accounts" : "Sign in to view your portfolio") + '</p>' +
           '<label class="field-label">Email address</label>' +
-          '<div class="field">' + icon('mail', 15) + '<input type="text" placeholder="you@email.com" /></div>' +
+          '<div class="field">' + icon('mail', 15) + '<input id="login-email" type="text" placeholder="you@email.com" /></div>' +
           '<label class="field-label">Password</label>' +
-          '<div class="field">' + icon('lock', 15) + '<input type="password" placeholder="••••••••" /></div>' +
-          '<button class="signin-btn" onclick="goTo(\'dashboard\')">' + icon('key', 14) + ' Sign In</button>' +
-          '<p class="demo-note">Demo mode — any email and password will work.</p>' +
+          '<div class="field">' + icon('lock', 15) + '<input id="login-password" type="password" placeholder="••••••••" /></div>' +
+          '<button class="signin-btn" onclick="' + (isAdmin ? "signInAdmin()" : "signInInvestor()") + '">' + icon('key', 14) + ' Sign In</button>' +
+          '<p class="demo-note">' + (isAdmin
+            ? "Demo mode — any password works for admin@maisonlumiere.com."
+            : "Demo mode — any password works. Try aly@email.com, marco@email.com, or elena@email.com.") + '</p>' +
         '</div>' +
         '<button class="back-link" onclick="goTo(\'landing\')">← Back to homepage</button>' +
       '</div>' +
@@ -419,6 +1169,31 @@ function renderLogin() {
 
 /* ---------------------------------- RENDER: DASHBOARD ---------------------------------- */
 function renderDashboard() {
+  const investor = getInvestor();
+  const UNITS = investor.units;
+  if (!UNITS.length) {
+    return (
+      '<div class="page">' +
+        '<div class="topbar">' +
+          '<div class="brand"><div class="mark"><span class="M">M</span><span class="L">L</span></div><div class="word desktop-only" style="display:inline-block;">MAISON LUMIÈRE</div></div>' +
+          '<div class="right">' +
+            '<div class="desktop-only" style="display:block;"><div class="investor-name">' + investor.name + '</div></div>' +
+            themeToggleBtn() +
+            '<div class="avatar">' + investor.initials + '</div>' +
+            '<button class="logout-btn" onclick="logout()">' + icon('logout', 15) + '<span class="desktop-only" style="display:inline;">Log out</span></button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dash-body">' +
+          '<div class="card placeholder-card">' + icon('clock', 22) +
+            '<p class="t">No properties yet</p>' +
+            '<p class="d">Your portfolio will appear here once a property is added to your account.</p>' +
+          '</div>' +
+        '</div>' +
+        chatWidgetHTML() +
+      '</div>'
+    );
+  }
+  if (!state.unitId || !UNITS.find(u => u.id === state.unitId)) state.unitId = UNITS[0].id;
   const unit = UNITS.find(u => u.id === state.unitId);
   const isOperating = unit.status === "operating";
   const totalInvested = UNITS.reduce((s, u) => s + u.investment, 0);
@@ -447,27 +1222,75 @@ function renderDashboard() {
 
   let leftCol;
   if (isOperating) {
+    const dated = unitCalendarWithDates(unit);
+    const today0 = new Date(); today0.setHours(0,0,0,0);
+    let rangeStart, rangeEnd;
+    if (state.calFilter === "7") { rangeStart = new Date(today0); rangeStart.setDate(rangeStart.getDate() - 6); rangeEnd = today0; }
+    else if (state.calFilter === "custom" && state.calFrom && state.calTo) { rangeStart = new Date(state.calFrom + "T00:00:00"); rangeEnd = new Date(state.calTo + "T00:00:00"); }
+    else { rangeStart = new Date(dated[0].date); rangeEnd = today0; }
+
     let calCells = "";
-    unit.calendar.forEach((booked, i) => {
-      calCells += '<div class="cal-cell" style="background:' + (booked ? '#B08D46' : '#EFEAD9') + ';color:' + (booked ? '#FFFFFF' : '#8A8272') + ';" title="' + (booked ? 'Booked' : 'Vacant') + '">' + (i + 1) + '</div>';
+    dated.forEach(d => {
+      const inRange = d.date >= rangeStart && d.date <= rangeEnd;
+      const bg = d.booked ? (inRange ? 'var(--gold)' : 'var(--gold-soft)') : 'var(--cal-vacant-bg)';
+      const fg = d.booked ? 'var(--surface)' : 'var(--taupe)';
+      const opacity = (state.calFilter !== "30" && !inRange) ? '0.35' : '1';
+      calCells += '<div class="cal-cell" style="background:' + bg + ';color:' + fg + ';opacity:' + opacity + ';" title="' + d.date.toLocaleDateString() + ' — ' + (d.booked ? 'Booked, ' + currency(d.income) : 'Vacant') + '">' + d.date.getDate() + '</div>';
     });
+
+    const inRangeDays = dated.filter(d => d.date >= rangeStart && d.date <= rangeEnd);
+    const bookedCount = inRangeDays.filter(d => d.booked).length;
+    const vacantCount = inRangeDays.length - bookedCount;
+    const rangeProfit = inRangeDays.reduce((s, d) => s + d.income, 0);
+
     leftCol =
       '<div class="card">' +
         '<div class="card-head"><h3 style="margin:0;">Monthly income</h3><span class="amt">' + currency(unit.monthlyIncomeCurrent) + '</span></div>' +
         barChartSVG(unit.monthlyHistory) +
       '</div>' +
       '<div class="card">' +
-        '<h3>Next 30 days</h3>' +
+        '<h3>' + icon('filter', 13) + ' Calendar &amp; profit filter</h3>' +
+        '<div class="cal-filter-row">' +
+          '<button class="cal-chip' + (state.calFilter === "30" ? " active" : "") + '" onclick="setCalFilter(\'30\')">Last 30 days</button>' +
+          '<button class="cal-chip' + (state.calFilter === "7" ? " active" : "") + '" onclick="setCalFilter(\'7\')">Last 7 days</button>' +
+          '<button class="cal-chip' + (state.calFilter === "custom" ? " active" : "") + '" onclick="setCalFilter(\'custom\')">Custom range</button>' +
+        '</div>' +
+        (state.calFilter === "custom" ? '<div class="cal-range-inputs"><input id="cal-from" type="date" value="' + esc(state.calFrom) + '" /><span style="font-size:11px;color:var(--taupe);">to</span><input id="cal-to" type="date" value="' + esc(state.calTo) + '" /><button class="btn-small" style="padding:6px 12px;" onclick="setCalRange()">Apply</button></div>' : '') +
         '<div class="cal-grid">' + calCells + '</div>' +
-        '<div class="legend"><span class="dot"><span class="sq" style="background:#B08D46;"></span>Booked</span><span class="dot"><span class="sq" style="background:#EFEAD9;"></span>Vacant</span></div>' +
+        '<div class="legend"><span class="dot"><span class="sq" style="background:var(--gold);"></span>Booked (in range)</span><span class="dot"><span class="sq" style="background:var(--cal-vacant-bg);"></span>Vacant</span></div>' +
+        '<div class="cal-summary">' +
+          '<div class="c"><div class="n serif">' + currency(rangeProfit) + '</div><div class="l">Profit in range</div></div>' +
+          '<div class="c"><div class="n serif">' + bookedCount + '</div><div class="l">Nights booked</div></div>' +
+          '<div class="c"><div class="n serif">' + vacantCount + '</div><div class="l">Nights vacant</div></div>' +
+        '</div>' +
       '</div>';
   } else {
-    leftCol =
-      '<div class="card placeholder-card">' +
-        icon('clock', 22) +
+    leftCol = unit.renovationTargetDate ? countdownCardHTML(unit.renovationTargetDate) : (
+      '<div class="card placeholder-card">' + icon('clock', 22) +
         '<p class="t">Bookings begin at opening</p>' +
         '<p class="d">Income and occupancy tracking activate once ' + unit.name + ' welcomes its first guests, est. ' + unit.estOpening + '.</p>' +
-      '</div>';
+      '</div>'
+    );
+    if (unit.renovationExpenses && unit.renovationExpenses.length) {
+      const totalBudget = unit.renovationExpenses.reduce((s, e) => s + (e.budgeted || 0), 0);
+      const totalSpent = unit.renovationExpenses.reduce((s, e) => s + (e.spent || 0), 0);
+      let rows = "";
+      unit.renovationExpenses.forEach(e => {
+        const pct = e.budgeted ? Math.min(100, Math.round((e.spent / e.budgeted) * 100)) : 0;
+        const over = e.spent > e.budgeted;
+        rows +=
+          '<div class="expense-row">' +
+            '<div class="top"><span class="lbl">' + esc(e.label) + '</span><span class="amt">' + currency(e.spent) + ' / ' + currency(e.budgeted) + '</span></div>' +
+            '<div class="expense-track"><div class="expense-fill' + (over ? ' over' : '') + '" style="width:' + pct + '%;"></div></div>' +
+          '</div>';
+      });
+      leftCol +=
+        '<div class="card" style="margin-top:16px;">' +
+          '<div class="card-head"><h3 style="margin:0;">' + icon('receipt', 14) + ' Renovation budget</h3><span class="amt">' + currency(totalSpent) + ' <span style="font-size:12px;color:var(--taupe);">of ' + currency(totalBudget) + '</span></span></div>' +
+          rows +
+          '<p class="metric-note">' + Math.round((totalSpent / (totalBudget || 1)) * 100) + '% of renovation budget deployed to date.</p>' +
+        '</div>';
+    }
   }
 
   let projTable = "";
@@ -486,19 +1309,36 @@ function renderDashboard() {
       '<div class="row"><span class="k">Capital invested</span><span class="v">' + currency(unit.investment) + '</span></div>' +
       '<div class="row"><span class="k">Ownership share</span><span class="v">' + unit.ownership + '%</span></div>' +
       '<div class="row"><span class="k">Avg. annual income (5yr)</span><span class="v">' + currency(avgAnnual) + '</span></div>' +
-      '<div class="row"><span class="k">Est. net annual yield</span><span class="v">' + netYield + '% ' + icon('arrowUpRight', 12, 'color:#3F6B2C;vertical-align:-1px;') + '</span></div>' +
+      '<div class="row"><span class="k">Est. net annual yield</span><span class="v">' + netYield + '% ' + icon('arrowUpRight', 12, 'color:var(--green);vertical-align:-1px;') + '</span></div>' +
       '<div class="row"><span class="k">Est. payback period</span><span class="v">' + paybackYears + ' years</span></div>' +
+      (isOperating ? '<div class="row"><span class="k">Avg. daily rate (ADR)</span><span class="v">' + currency(Math.round((unit.dailyIncomeAvg || 0) / 0.55)) + '</span></div>' : '') +
+      (isOperating ? '<div class="row"><span class="k">Breakeven occupancy</span><span class="v">' + Math.max(15, Math.round((unit.managementFee + unit.cleaningFees + unit.reserveFee) / (unit.grossRevenueMonthly || 1) * 100)) + '%</span></div>' : '') +
       '<div class="row total"><span class="k">Projected 5-year total return</span><span class="v serif">' + currency(fiveYearTotal) + '</span></div>' +
     '</div>';
 
   let payoutsSection = "";
   if (isOperating) {
+    const trailing = unit.monthlyHistory.slice(-3);
+    const estNext = trailing.length ? Math.round(trailing.reduce((s, m) => s + m.income, 0) / trailing.length) : unit.monthlyIncomeCurrent;
+    const annualDividendYield = ((unit.monthlyIncomeCurrent * 12) / (unit.investment || 1) * 100).toFixed(1);
+    let divRows = "";
+    unit.monthlyHistory.slice().reverse().forEach(m => {
+      divRows += '<div class="d-row"><span class="m">' + m.m + '</span><span class="a">' + currency(m.income) + '</span></div>';
+    });
+    const dividendsCard =
+      '<div class="card">' +
+        '<h3>' + icon('trend', 14) + ' Your dividends</h3>' +
+        '<div class="dividend-hero"><div><div class="lbl">Est. next dividend</div><div class="metric-note">Payable ' + unit.nextPayoutDate + '</div></div><div class="amt">' + currency(estNext) + '</div></div>' +
+        '<div class="row"><span class="k">Annualized dividend yield</span><span class="v">' + annualDividendYield + '%</span></div>' +
+        '<div class="dividend-list">' + (divRows || '<p class="metric-note">No dividend history yet.</p>') + '</div>' +
+      '</div>';
     payoutsSection =
       '<div class="grid-2" style="margin-top:16px;">' +
+        dividendsCard +
         '<div class="card">' +
           '<h3>' + icon('piggyBank', 14) + ' Payouts &amp; distributions</h3>' +
           '<div class="row"><span class="k">Last payout</span><span class="v">' + currency(unit.lastPayoutAmount) + ' · ' + unit.lastPayoutDate + '</span></div>' +
-          '<div class="row"><span class="k">Next payout</span><span class="v">' + icon('calendarCheck', 12, 'color:#B08D46;vertical-align:-2px;') + ' ' + unit.nextPayoutDate + '</span></div>' +
+          '<div class="row"><span class="k">Next payout</span><span class="v">' + icon('calendarCheck', 12, 'color:var(--gold);vertical-align:-2px;') + ' ' + unit.nextPayoutDate + '</span></div>' +
           '<div class="row total"><span class="k">Lifetime distributions received</span><span class="v serif">' + currency(unit.lifetimeDistributions) + '</span></div>' +
           '<p style="font-size:12px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--taupe);">' + unit.manager + '</p>' +
         '</div>' +
@@ -523,9 +1363,10 @@ function renderDashboard() {
       '<div class="topbar">' +
         '<div class="brand"><div class="mark"><span class="M">M</span><span class="L">L</span></div><div class="word desktop-only" style="display:inline-block;">MAISON LUMIÈRE</div></div>' +
         '<div class="right">' +
-          '<div class="desktop-only" style="display:block;"><div class="investor-name">' + INVESTOR_NAME + '</div><div class="portfolio-value">Portfolio: ' + currency(totalInvested) + '</div></div>' +
-          '<div class="avatar">AG</div>' +
-          '<button class="logout-btn" onclick="goTo(\'landing\')">' + icon('logout', 15) + '<span class="desktop-only" style="display:inline;">Log out</span></button>' +
+          '<div class="desktop-only" style="display:block;"><div class="investor-name">' + investor.name + '</div><div class="portfolio-value">Portfolio: ' + currency(totalInvested) + '</div></div>' +
+          themeToggleBtn() +
+          '<div class="avatar">' + investor.initials + '</div>' +
+          '<button class="logout-btn" onclick="logout()">' + icon('logout', 15) + '<span class="desktop-only" style="display:inline;">Log out</span></button>' +
         '</div>' +
       '</div>' +
       '<div class="dash-body">' +
@@ -540,6 +1381,352 @@ function renderDashboard() {
         payoutsSection +
         '<p class="disclaimer">Projections are illustrative estimates based on historical performance and are not guaranteed.</p>' +
       '</div>' +
+      chatWidgetHTML() +
+    '</div>'
+  );
+}
+
+/* ---------------------------------- RENDER: ADMIN ---------------------------------- */
+function adminTopbar() {
+  return (
+    '<div class="topbar">' +
+      '<div class="brand"><div class="mark"><span class="M">M</span><span class="L">L</span></div><div class="word desktop-only" style="display:inline-block;">MAISON LUMIÈRE</div></div>' +
+      '<div class="right">' +
+        '<span class="admin-badge desktop-only">Admin</span>' +
+        themeToggleBtn() +
+        '<div class="avatar" style="background:var(--wine);color:white;">AD</div>' +
+        '<button class="logout-btn" onclick="logout()">' + icon('logout', 15) + '<span class="desktop-only" style="display:inline;">Log out</span></button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function renderAdmin() {
+  if (state.admin.view === "detail" && state.admin.selectedInvestorId && getSelectedAdminInvestor()) return renderAdminDetail();
+  if (state.admin.view === "inbox") return renderAdminInbox();
+  return renderAdminList();
+}
+function adminGoto(view) {
+  state.admin.view = view;
+  render();
+}
+function adminTabsHTML() {
+  return (
+    '<div class="admin-tabs">' +
+      '<button class="admin-tabbtn' + (state.admin.view !== "inbox" ? " active" : "") + '" onclick="adminGoto(\'list\')">Investor Accounts</button>' +
+      '<button class="admin-tabbtn' + (state.admin.view === "inbox" ? " active" : "") + '" onclick="adminGoto(\'inbox\')">Support Inbox</button>' +
+    '</div>'
+  );
+}
+function openAdminChat(id) {
+  state.admin.chatInvestorId = id;
+  render();
+}
+function adminChatReplySend() {
+  const el = document.getElementById("admin-chat-input");
+  const text = (el && el.value || "").trim();
+  if (!text || !state.admin.chatInvestorId) return;
+  sendChatMessage(state.admin.chatInvestorId, text, "admin");
+  if (el) el.value = "";
+  render();
+  setTimeout(() => { const b = document.getElementById("admin-chat-body"); if (b) b.scrollTop = b.scrollHeight; }, 0);
+}
+function renderAdminInbox() {
+  let rows = "";
+  INVESTORS.forEach(inv => {
+    const thread = loadChat(inv.id);
+    const last = thread[thread.length - 1];
+    rows +=
+      '<div class="inbox-row" onclick="openAdminChat(\'' + inv.id + '\')" style="cursor:pointer;">' +
+        '<div><div class="who">' + esc(inv.name) + '</div><div class="prev">' + (last ? esc(last.text) : "No messages yet") + '</div></div>' +
+        '<button class="btn-small outline" onclick="event.stopPropagation();openAdminChat(\'' + inv.id + '\')">Open</button>' +
+      '</div>';
+  });
+
+  let convo = "";
+  if (state.admin.chatInvestorId) {
+    const inv = INVESTORS.find(i => i.id === state.admin.chatInvestorId);
+    const thread = loadChat(state.admin.chatInvestorId);
+    let msgs = "";
+    thread.forEach(m => {
+      msgs += '<div class="chat-msg ' + (m.from === "admin" ? "me" : "them") + '">' + esc(m.text) + '<span class="time">' + esc(m.time) + '</span></div>';
+    });
+    convo =
+      '<div class="card" style="margin-top:16px;padding:0;overflow:hidden;">' +
+        '<div class="ch-head" style="background:var(--ink);"><div><div class="t">' + (inv ? esc(inv.name) : "") + '</div><div class="s">' + (inv ? esc(inv.email) : "") + '</div></div></div>' +
+        '<div class="chat-body" id="admin-chat-body" style="min-height:220px;max-height:340px;">' + msgs + '</div>' +
+        '<div class="chat-input-row"><input id="admin-chat-input" type="text" placeholder="Reply as support…" onkeydown="if(event.key===\'Enter\')adminChatReplySend()" /><button onclick="adminChatReplySend()">' + icon('send', 15) + '</button></div>' +
+      '</div>';
+  }
+
+  return (
+    '<div class="page">' + adminTopbar() +
+      '<div class="dash-body">' +
+        adminTabsHTML() +
+        '<div class="unit-header"><div><h1 class="serif">Support Inbox</h1><div class="loc">Reply to investor questions across all accounts</div></div></div>' +
+        (rows || '<p style="color:var(--taupe);font-size:13px;">No investor accounts yet.</p>') +
+        convo +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function renderAdminList() {
+  const totalInvestors = INVESTORS.length;
+  const totalUnits = INVESTORS.reduce((s, i) => s + i.units.length, 0);
+  const totalAUM = INVESTORS.reduce((s, i) => s + i.units.reduce((s2, u) => s2 + (u.investment || 0), 0), 0);
+
+  let cards = "";
+  INVESTORS.forEach(inv => {
+    const invested = inv.units.reduce((s, u) => s + (u.investment || 0), 0);
+    cards +=
+      '<div class="investor-card">' +
+        '<div class="who"><div class="name">' + esc(inv.name) + '</div><div class="email">' + esc(inv.email) + '</div></div>' +
+        '<div class="stat">Properties<br><b>' + inv.units.length + '</b></div>' +
+        '<div class="stat">Invested<br><b>' + currency(invested) + '</b></div>' +
+        '<div class="actions">' +
+          '<button class="btn-small" onclick="openInvestorDetail(\'' + inv.id + '\')">View / Manage</button>' +
+          '<button class="btn-small danger" onclick="deleteInvestor(\'' + inv.id + '\')">' + icon('x', 12) + '</button>' +
+        '</div>' +
+      '</div>';
+  });
+
+  const addForm = state.admin.addingInvestor ? (
+    '<div class="form-panel">' +
+      '<div class="section-label">New Investor</div>' +
+      '<div class="form-grid cols-3">' +
+        '<div class="form-field"><label>Full name</label><input id="new-inv-name" type="text" placeholder="Investor name" /></div>' +
+        '<div class="form-field"><label>Email address</label><input id="new-inv-email" type="text" placeholder="name@email.com" /></div>' +
+        '<div class="form-field"><label>Temporary password</label><input id="new-inv-password" type="text" placeholder="demo123" /></div>' +
+      '</div>' +
+      '<div class="form-actions">' +
+        '<button class="btn-small" onclick="addInvestor()">Save Investor</button>' +
+        '<button class="btn-small outline" onclick="toggleAddInvestor(false)">Cancel</button>' +
+      '</div>' +
+    '</div>'
+  ) : "";
+
+  return (
+    '<div class="page">' + adminTopbar() +
+      '<div class="dash-body">' +
+        adminTabsHTML() +
+        '<div class="unit-header">' +
+          '<div><h1 class="serif">Investor Accounts</h1><div class="loc">Monitor portfolios and update property data</div></div>' +
+          '<button class="btn-dark" onclick="toggleAddInvestor(true)" style="padding:10px 18px;">+ Add Investor</button>' +
+        '</div>' +
+        '<div class="stat-grid">' +
+          '<div class="stat-card"><div class="label-row"><span class="label">Total Investors</span></div><div class="value serif">' + totalInvestors + '</div></div>' +
+          '<div class="stat-card"><div class="label-row"><span class="label">Properties Tracked</span></div><div class="value serif">' + totalUnits + '</div></div>' +
+          '<div class="stat-card"><div class="label-row"><span class="label">Assets Under Management</span></div><div class="value serif">' + currency(totalAUM) + '</div></div>' +
+        '</div>' +
+        addForm +
+        '<div style="display:flex;flex-direction:column;gap:10px;">' + (cards || '<p style="color:var(--taupe);font-size:13px;">No investor accounts yet.</p>') + '</div>' +
+        '<p class="disclaimer"><button class="admin-link" onclick="resetDemoData()">Reset all data to demo defaults</button></p>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function performanceFieldsHTML(unit, statusOverride) {
+  const status = statusOverride || unit.status;
+  if (status === "operating") {
+    return (
+      '<div class="form-field"><label>Guest rating</label><input id="f_guestRating" type="number" step="0.1" value="' + (unit.guestRating || 0) + '" /></div>' +
+      '<div class="form-field"><label>Review count</label><input id="f_reviewCount" type="number" value="' + (unit.reviewCount || 0) + '" /></div>' +
+      '<div class="form-field"><label>Avg. daily income (₱)</label><input id="f_dailyIncomeAvg" type="number" value="' + (unit.dailyIncomeAvg || 0) + '" /></div>' +
+      '<div class="form-field"><label>Occupancy rate (%)</label><input id="f_occupancyRate" type="number" value="' + (unit.occupancyRate || 0) + '" /></div>' +
+      '<div class="form-field"><label>Monthly income (₱)</label><input id="f_monthlyIncomeCurrent" type="number" value="' + (unit.monthlyIncomeCurrent || 0) + '" /></div>' +
+      '<div class="form-field"><label>Gross revenue / month (₱)</label><input id="f_grossRevenueMonthly" type="number" value="' + (unit.grossRevenueMonthly || 0) + '" /></div>' +
+      '<div class="form-field"><label>Management fee (₱)</label><input id="f_managementFee" type="number" value="' + (unit.managementFee || 0) + '" /></div>' +
+      '<div class="form-field"><label>Cleaning fees (₱)</label><input id="f_cleaningFees" type="number" value="' + (unit.cleaningFees || 0) + '" /></div>' +
+      '<div class="form-field"><label>Maintenance reserve (₱)</label><input id="f_reserveFee" type="number" value="' + (unit.reserveFee || 0) + '" /></div>' +
+      '<div class="form-field"><label>Last payout amount (₱)</label><input id="f_lastPayoutAmount" type="number" value="' + (unit.lastPayoutAmount || 0) + '" /></div>' +
+      '<div class="form-field"><label>Last payout date</label><input id="f_lastPayoutDate" type="text" value="' + esc(unit.lastPayoutDate || "") + '" /></div>' +
+      '<div class="form-field"><label>Next payout date</label><input id="f_nextPayoutDate" type="text" value="' + esc(unit.nextPayoutDate || "") + '" /></div>' +
+      '<div class="form-field"><label>Lifetime distributions (₱)</label><input id="f_lifetimeDistributions" type="number" value="' + (unit.lifetimeDistributions || 0) + '" /></div>' +
+      '<div class="form-field"><label>On-site manager</label><input id="f_manager" type="text" value="' + esc(unit.manager || "") + '" /></div>'
+    );
+  }
+  return (
+    '<div class="form-field"><label>Est. opening</label><input id="f_estOpening" type="text" value="' + esc(unit.estOpening || "") + '" /></div>' +
+    '<div class="form-field"><label>Est. daily income once open (₱)</label><input id="f_estDailyIncome" type="number" value="' + (unit.estDailyIncome || 0) + '" /></div>' +
+    '<div class="form-field"><label>Countdown target date</label><input id="f_renovationTargetDate" type="date" value="' + esc(unit.renovationTargetDate || "") + '" /></div>'
+  );
+}
+function renovationExpenseFieldsHTML(unit) {
+  const list = unit.renovationExpenses && unit.renovationExpenses.length ? unit.renovationExpenses : [
+    { label: "Design & Architecture", budgeted: 0, spent: 0 },
+    { label: "Permits & Legal", budgeted: 0, spent: 0 },
+    { label: "Structural & Construction", budgeted: 0, spent: 0 },
+    { label: "Interiors & Furnishing", budgeted: 0, spent: 0 },
+    { label: "Contingency Reserve", budgeted: 0, spent: 0 }
+  ];
+  let out = "";
+  list.forEach((e, i) => {
+    out +=
+      '<div class="form-field"><label>' + esc(e.label) + ' — budgeted (₱)</label><input id="f_exp_b_' + i + '" type="number" value="' + (e.budgeted || 0) + '" /></div>' +
+      '<div class="form-field"><label>' + esc(e.label) + ' — spent (₱)</label><input id="f_exp_s_' + i + '" type="number" value="' + (e.spent || 0) + '" /></div>';
+  });
+  return out;
+}
+
+function renderEditUnitForm(unit) {
+  const isOperating = unit.status === "operating";
+  const proj = unit.projections;
+  let projFields = "";
+  proj.forEach((p, i) => {
+    projFields += '<div class="form-field"><label>' + p.year + '</label><input id="f_proj_' + i + '" type="number" value="' + (p.income || 0) + '" /></div>';
+  });
+  return (
+    '<div class="form-panel">' +
+      '<div class="section-label">Basic Info</div>' +
+      '<div class="form-grid cols-2">' +
+        '<div class="form-field"><label>Property name</label><input id="f_name" type="text" value="' + esc(unit.name) + '" /></div>' +
+        '<div class="form-field"><label>Location</label><input id="f_location" type="text" value="' + esc(unit.location) + '" /></div>' +
+        '<div class="form-field"><label>Status</label><select id="f_status" onchange="onEditStatusChange()">' +
+          '<option value="operating"' + (isOperating ? " selected" : "") + '>Operating</option>' +
+          '<option value="construction"' + (!isOperating ? " selected" : "") + '>In development</option>' +
+        '</select></div>' +
+        '<div class="form-field"><label>Funding progress (%)</label><input id="f_fundingProgress" type="number" value="' + (unit.fundingProgress || 0) + '" /></div>' +
+        '<div class="form-field"><label>Investment amount (₱)</label><input id="f_investment" type="number" value="' + (unit.investment || 0) + '" /></div>' +
+        '<div class="form-field"><label>Ownership share (%)</label><input id="f_ownership" type="number" step="0.1" value="' + (unit.ownership || 0) + '" /></div>' +
+      '</div>' +
+      '<div class="section-label">Performance</div>' +
+      '<div class="form-grid cols-3" id="performance-fields">' + performanceFieldsHTML(unit) + '</div>' +
+      (!isOperating ? '<div class="section-label">Renovation Budget</div><div class="form-grid cols-2">' + renovationExpenseFieldsHTML(unit) + '</div>' : '') +
+      '<div class="section-label">5-Year Income Projection (₱ / year)</div>' +
+      '<div class="form-grid cols-3">' + projFields + '</div>' +
+      '<div class="form-actions">' +
+        '<button class="btn-small" onclick="saveUnitEdits()">' + icon('checkCircle', 12) + ' Save Changes</button>' +
+        '<button class="btn-small outline" onclick="toggleEditUnit(false)">Cancel</button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function renderAddUnitForm() {
+  return (
+    '<div class="form-panel">' +
+      '<div class="section-label">New Property</div>' +
+      '<div class="form-grid cols-2">' +
+        '<div class="form-field"><label>Property name</label><input id="nu_name" type="text" placeholder="e.g. Villa Aurora" /></div>' +
+        '<div class="form-field"><label>Location</label><input id="nu_location" type="text" placeholder="e.g. Bali, Indonesia" /></div>' +
+        '<div class="form-field"><label>Status</label><select id="nu_status"><option value="operating">Operating</option><option value="construction">In development</option></select></div>' +
+        '<div class="form-field"><label>Investment amount (₱)</label><input id="nu_investment" type="number" value="0" /></div>' +
+        '<div class="form-field"><label>Ownership share (%)</label><input id="nu_ownership" type="number" step="0.1" value="0" /></div>' +
+      '</div>' +
+      '<div class="form-actions">' +
+        '<button class="btn-small" onclick="addUnit()">Add Property</button>' +
+        '<button class="btn-small outline" onclick="toggleAddUnit(false)">Cancel</button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function renderUnitSummary(unit) {
+  const isOperating = unit.status === "operating";
+  let statCards = '<div class="stat-card"><div class="label-row">' + icon('wallet', 14) + '<span class="label">Investment</span></div><div class="value serif">' + currency(unit.investment) + '</div><div class="sub">' + unit.ownership + '% ownership</div></div>';
+  if (isOperating) {
+    statCards +=
+      '<div class="stat-card"><div class="label-row">' + icon('dollar', 14) + '<span class="label">Monthly Income</span></div><div class="value serif">' + currency(unit.monthlyIncomeCurrent) + '</div><div class="sub">Current month</div></div>' +
+      '<div class="stat-card"><div class="label-row">' + icon('star', 14) + '<span class="label">Guest Rating</span></div><div class="value serif">' + (unit.guestRating || 0).toFixed(1) + '</div><div class="sub">' + unit.reviewCount + ' reviews</div></div>' +
+      '<div class="stat-card"><div class="label-row">' + icon('calendar', 14) + '<span class="label">Occupancy</span></div><div class="value serif">' + unit.occupancyRate + '%</div><div class="sub">This month</div></div>';
+  } else {
+    statCards +=
+      '<div class="stat-card"><div class="label-row">' + icon('clock', 14) + '<span class="label">Est. Opening</span></div><div class="value serif">' + unit.estOpening + '</div></div>' +
+      '<div class="stat-card"><div class="label-row">' + icon('percent', 14) + '<span class="label">Funding Progress</span></div><div class="value serif">' + unit.fundingProgress + '%</div></div>' +
+      '<div class="stat-card"><div class="label-row">' + icon('dollar', 14) + '<span class="label">Est. Daily Income</span></div><div class="value serif">' + currency(unit.estDailyIncome) + '</div></div>';
+  }
+
+  let financialCard = "";
+  if (isOperating) {
+    const grossProfit = unit.grossRevenueMonthly || 0;
+    const totalExpenses = (unit.managementFee || 0) + (unit.cleaningFees || 0) + (unit.reserveFee || 0);
+    const netProfit = grossProfit - totalExpenses;
+    financialCard =
+      '<div class="card" style="margin-top:16px;">' +
+        '<h3>' + icon('receipt', 14) + ' Financial summary (this month)</h3>' +
+        '<div class="stat-grid">' +
+          '<div class="stat-card"><div class="label-row">' + icon('trend', 14) + '<span class="label">Gross Profit</span></div><div class="value serif">' + currency(grossProfit) + '</div><div class="sub">Gross booking revenue</div></div>' +
+          '<div class="stat-card"><div class="label-row">' + icon('receipt', 14) + '<span class="label">Total Expenses</span></div><div class="value serif">' + currency(totalExpenses) + '</div><div class="sub">Mgmt, cleaning &amp; reserve</div></div>' +
+          '<div class="stat-card"><div class="label-row">' + icon('dollar', 14) + '<span class="label">Net Profit</span></div><div class="value serif">' + currency(netProfit) + '</div><div class="sub">Payable to investor</div></div>' +
+        '</div>' +
+      '</div>';
+  } else if (unit.renovationExpenses && unit.renovationExpenses.length) {
+    const totalBudget = unit.renovationExpenses.reduce((s, e) => s + (e.budgeted || 0), 0);
+    const totalSpent = unit.renovationExpenses.reduce((s, e) => s + (e.spent || 0), 0);
+    financialCard =
+      '<div class="card" style="margin-top:16px;">' +
+        '<h3>' + icon('receipt', 14) + ' Financial summary (renovation)</h3>' +
+        '<div class="stat-grid">' +
+          '<div class="stat-card"><div class="label-row">' + icon('receipt', 14) + '<span class="label">Total Expenses</span></div><div class="value serif">' + currency(totalSpent) + '</div><div class="sub">Spent to date</div></div>' +
+          '<div class="stat-card"><div class="label-row">' + icon('wallet', 14) + '<span class="label">Budget Remaining</span></div><div class="value serif">' + currency(Math.max(0, totalBudget - totalSpent)) + '</div><div class="sub">Of ' + currency(totalBudget) + ' total</div></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  return (
+    '<div class="unit-header" style="margin-top:8px;">' +
+      '<div><h2 class="serif" style="margin:0;font-size:20px;">' + esc(unit.name) + '</h2><div class="loc">' + icon('mapPin', 13) + ' ' + esc(unit.location) + '</div></div>' +
+      '<span class="status-badge ' + unit.status + '">' + (isOperating ? "Operating" : "In development") + '</span>' +
+    '</div>' +
+    '<div class="stat-grid">' + statCards + '</div>' +
+    financialCard +
+    '<div class="form-actions">' +
+      '<button class="btn-small" onclick="toggleEditUnit(true)">' + icon('key', 12) + ' Edit This Property</button>' +
+      '<button class="btn-small danger" onclick="deleteUnit()">' + icon('x', 12) + ' Delete Property</button>' +
+    '</div>'
+  );
+}
+
+function renderAdminDetail() {
+  const inv = getSelectedAdminInvestor();
+  const units = inv.units;
+  if (state.admin.selectedUnitId && !units.find(u => u.id === state.admin.selectedUnitId)) state.admin.selectedUnitId = units[0] ? units[0].id : null;
+  const unit = units.find(u => u.id === state.admin.selectedUnitId);
+
+  let tabs = "";
+  units.forEach(u => {
+    tabs += '<button class="unit-tab' + (unit && u.id === unit.id ? ' active' : '') + '" onclick="selectAdminUnit(\'' + u.id + '\')">' + esc(u.name) + '</button>';
+  });
+  tabs += '<button class="unit-tab" style="border-style:dashed;" onclick="toggleAddUnit(true)">+ Add Property</button>';
+
+  let body;
+  if (state.admin.addingUnit) {
+    body = renderAddUnitForm();
+  } else if (!unit) {
+    body = '<div class="card placeholder-card">' + icon('clock', 22) + '<p class="t">No properties yet</p><p class="d">Add this investor\'s first property to begin tracking performance.</p></div>';
+  } else if (state.admin.editingUnit) {
+    body = renderEditUnitForm(unit);
+  } else {
+    body = renderUnitSummary(unit);
+  }
+
+  const totalInvested = units.reduce((s, u) => s + (u.investment || 0), 0);
+  const opUnits = units.filter(u => u.status === "operating");
+  const aggGrossProfit = opUnits.reduce((s, u) => s + (u.grossRevenueMonthly || 0), 0);
+  const aggExpenses = opUnits.reduce((s, u) => s + (u.managementFee || 0) + (u.cleaningFees || 0) + (u.reserveFee || 0), 0);
+  const aggNetProfit = aggGrossProfit - aggExpenses;
+  const investorFinancials = opUnits.length ? (
+    '<div class="stat-grid" style="margin-bottom:24px;">' +
+      '<div class="stat-card"><div class="label-row">' + icon('trend', 14) + '<span class="label">Gross Profit</span></div><div class="value serif">' + currency(aggGrossProfit) + '</div><div class="sub">All properties, this month</div></div>' +
+      '<div class="stat-card"><div class="label-row">' + icon('receipt', 14) + '<span class="label">Total Expenses</span></div><div class="value serif">' + currency(aggExpenses) + '</div><div class="sub">Mgmt, cleaning &amp; reserve</div></div>' +
+      '<div class="stat-card"><div class="label-row">' + icon('dollar', 14) + '<span class="label">Net Profit</span></div><div class="value serif">' + currency(aggNetProfit) + '</div><div class="sub">Payable to investor</div></div>' +
+    '</div>'
+  ) : "";
+
+  return (
+    '<div class="page">' + adminTopbar() +
+      '<div class="dash-body">' +
+        '<button class="back-link" style="text-align:left;margin:0 0 16px;" onclick="backToAdminList()">← All investors</button>' +
+        '<div class="unit-header">' +
+          '<div><h1 class="serif">' + esc(inv.name) + '</h1><div class="loc">' + esc(inv.email) + '</div></div>' +
+          '<span class="status-badge operating">' + currency(totalInvested) + ' invested</span>' +
+        '</div>' +
+        investorFinancials +
+        '<div class="unit-switcher">' + tabs + '</div>' +
+        body +
+      '</div>' +
     '</div>'
   );
 }
@@ -549,9 +1736,11 @@ function render() {
   const app = document.getElementById("app");
   if (state.page === "login") app.innerHTML = renderLogin();
   else if (state.page === "dashboard") app.innerHTML = renderDashboard();
+  else if (state.page === "admin") app.innerHTML = renderAdmin();
   else app.innerHTML = renderLanding();
 }
 
+applyTheme();
 render();
 </script>
 </body>
